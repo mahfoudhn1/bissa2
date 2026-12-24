@@ -151,9 +151,9 @@ const BissaLinkPage = () => {
                     <p className="text-gray-400 font-medium">Garantie d&apos;intégrité et confidentialité SaaS.</p>
                 </div>
             </div>
-            <button className="bg-[#2E6F40] text-white px-12 py-5 rounded-full font-black uppercase tracking-widest text-xs flex items-center gap-4 hover:bg-white hover:text-[#2E6F40] transition-all shadow-lg">
-                Accéder au Démo <ArrowRight size={18} />
-            </button>
+            <a href={`https://wa.me/213697228406?text=${encodeURIComponent("Bonjour, je souhaite une démonstration de BissaLink.")}`} target="_blank" rel="noopener noreferrer" className="bg-[#2E6F40] text-white px-12 py-5 rounded-full font-black uppercase tracking-widest text-xs flex items-center gap-4 hover:bg-white hover:text-[#2E6F40] transition-all shadow-lg">
+                Demander une démo <ArrowRight size={18} />
+            </a>
           </div>
         </div>
       </section>

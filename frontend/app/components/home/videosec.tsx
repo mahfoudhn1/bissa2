@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import VideoButton from '../VideoButton';
 import { Play, ShieldCheck, ArrowRight } from 'lucide-react';
 
 const VideoSection: React.FC = () => {
@@ -41,7 +42,7 @@ const VideoSection: React.FC = () => {
 
           {/* Video Player Frame */}
           <div className="reveal-item lg:col-span-7">
-            <div className="relative group cursor-pointer">
+            <VideoButton label="Lire la vidéo de BissaLab" className="block w-full relative group cursor-pointer">
               {/* Decorative Frame Elements */}
               <div className="relative -inset-4 border border-white/5 rounded-[40px] pointer-events-none" />
               
@@ -53,24 +54,24 @@ const VideoSection: React.FC = () => {
                 />
                 
                 {/* Play Overlay */}
-                <div className="relative inset-0 flex items-center justify-center">
+                <div className="absolute inset-0 flex items-center justify-center">
                   <div className="relative">
                     {/* Animated Pulse Ring */}
                     <div className="absolute inset-0 bg-[#00674F] rounded-full animate-ping opacity-20" />
                     
-                    <button className="relative bg-white text-[#083344] w-24 h-24 rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-500">
+                    <span className="relative bg-white text-[#083344] w-24 h-24 rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-500">
                       <Play size={32} className="fill-[#083344] ml-1" />
-                    </button>
+                    </span>
                   </div>
                 </div>
 
                 {/* Video Info Tag */}
-                <div className="relative bottom-8 left-8 flex items-center gap-3 bg-black/40 backdrop-blur-md px-4 py-2 rounded-xl border border-white/10">
+                <div className="absolute bottom-8 left-8 flex items-center gap-3 bg-black/40 backdrop-blur-md px-4 py-2 rounded-xl border border-white/10">
                   <ShieldCheck size={16} className="text-[#00674F]" />
                   <span className="text-[10px] text-white font-black uppercase tracking-widest">Vision Bissa 2026</span>
                 </div>
               </div>
-            </div>
+            </VideoButton>
           </div>
 
         </div>

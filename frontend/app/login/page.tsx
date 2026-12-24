@@ -107,10 +107,6 @@ export default function LoginPage() {
               </button>
             </form>
 
-            <div className="mt-8 rounded-2xl bg-[#F4F4F1] px-5 py-4">
-              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">Compte de démonstration</p>
-              <p className="mt-1 text-xs font-bold text-[#083344]">mohammed@bissa.co · Bissa2026!</p>
-            </div>
           </div>
         </div>
       </div>

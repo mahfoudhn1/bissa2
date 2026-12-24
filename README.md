@@ -55,11 +55,7 @@ python manage.py test api
 
 ### Comptes de démonstration
 
-| Email | Mot de passe |
-| --- | --- |
-| mohammed@bissa.co | Bissa2026! |
-| youssef@bissa-eco.com | EcoBissa123 |
-| meriem@greenlogistics.com | GreenFlow22 |
+Les identifiants de démonstration ne sont pas publiés ici : les demander au responsable du projet.
 
 ### Endpoints
 

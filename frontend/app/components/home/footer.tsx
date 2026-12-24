@@ -57,7 +57,7 @@ const Footer = () => {
               Bissa<span className="text-[#00674F]">.</span> {/* Emerald Dot */}
             </div>
             <p className="text-gray-500 text-lg font-medium leading-relaxed mb-8 max-w-sm">
-              Leader de la collecte intelligente et de la valorisation des déchets en Algérie.
+              Collecte, recyclage et études environnementales en Algérie.
             </p>
             <div className="flex gap-3">
               {[
@@ -113,7 +113,7 @@ const Footer = () => {
         {/* BOTTOM BAR */}
         <div className="py-10 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] uppercase font-black tracking-[0.2em] text-gray-400">
           <p>© {currentYear} Bissa Environnement. Solutions Circulaires.</p>
-          <p className="text-center md:text-right normal-case tracking-normal">RC 02/01-4573939 A18 · NIF 191020201130147 · Agrément BissaLab N° 197/2025 MEQV</p>
+          <p className="text-center md:text-right normal-case tracking-normal">RC 02/01-4573939 A18 · NIF 191020201130147</p>
         </div>
       </div>
     </footer>

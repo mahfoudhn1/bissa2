@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   },
   description:
     "Bureau d'études agréé (EIE, EDD, notices d'impact), collecte et valorisation des déchets industriels, plateforme de traçabilité. Basé à Chettia (Chlef), intervient partout en Algérie.",
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", languages: { fr: "/", ar: "/ar" } },
   openGraph: {
     type: "website",
     locale: "fr_DZ",

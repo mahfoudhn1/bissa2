@@ -42,7 +42,7 @@ const BissaLabPage = () => {
                 </p>
                 <div className="mt-8 inline-flex items-center gap-3 rounded-full border-2 border-[#083344] px-5 py-3">
                   <ClipboardCheck className="text-[#083344]" size={20} />
-                  <span className="text-sm font-black uppercase tracking-wider text-[#083344]">Bureau d&apos;études agréé · N° 197/2025 MEQV</span>
+                  <span className="text-sm font-black uppercase tracking-wider text-[#083344]">Bureau d&apos;études agréé en environnement</span>
                 </div>
             </div>
             <div className="hidden lg:flex justify-end pb-4">
@@ -103,9 +103,9 @@ const BissaLabPage = () => {
               <p className="text-gray-500 font-medium mb-8">
                 Nous formons vos équipes pour transformer vos contraintes environnementales en leviers de performance durable.
               </p>
-              <button className="flex items-center gap-4 bg-[#083344] text-white px-8 py-4 rounded-full font-black uppercase text-xs tracking-widest hover:bg-[#083344] transition-all">
+              <a href={`https://wa.me/213697228406?text=${encodeURIComponent("Bonjour, je souhaite recevoir des informations sur vos formations.")}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 bg-[#083344] text-white px-8 py-4 rounded-full font-black uppercase text-xs tracking-widest hover:bg-[#083344] transition-all">
                 Catalogue Formation <ArrowRight size={16} />
-              </button>
+              </a>
             </div>
 
             <div className="lg:col-span-3 grid gap-4">

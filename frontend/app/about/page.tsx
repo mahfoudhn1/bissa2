@@ -1,9 +1,5 @@
-import React from 'react'
+import { redirect } from "next/navigation";
 
-function page() {
-  return (
-    <div>About</div>
-  )
+export default function AboutPage() {
+  redirect("/#about");
 }
-
-export default page

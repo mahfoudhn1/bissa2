@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import { Check, ArrowRight, Zap, Info, Package, Trash2, Truck, ClipboardList, Link2 } from 'lucide-react';
 
 const BissaProducts = () => {
@@ -110,10 +111,10 @@ const BissaProducts = () => {
                 ))}
               </div>
 
-              <button className={`w-full py-6 rounded-full font-black uppercase tracking-widest text-[11px] flex items-center justify-center gap-3 transition-all duration-300 active:scale-95 ${plan.buttonStyle}`}>
+              <a href={`https://wa.me/213697228406?text=${encodeURIComponent(`Bonjour, je souhaite un devis pour l'offre ${plan.name}.`)}`} target="_blank" rel="noopener noreferrer" className={`w-full py-6 rounded-full font-black uppercase tracking-widest text-[11px] flex items-center justify-center gap-3 transition-all duration-300 active:scale-95 ${plan.buttonStyle}`}>
                 Choisir cette offre
                 <ArrowRight size={18} />
-              </button>
+              </a>
             </div>
           ))}
         </div>
@@ -125,7 +126,7 @@ const BissaProducts = () => {
                 <Info size={18} className="text-[#00674F]" />
               </div>
               <p className="text-sm font-bold text-[#2D2D2D] uppercase tracking-tighter">
-                Besoin d&apos;un audit spécifique ? <span className="text-[#00674F] cursor-pointer hover:underline underline-offset-4">Consulter BissaLab</span>
+                Besoin d&apos;un audit spécifique ? <Link href="/bissalab" className="text-[#00674F] hover:underline underline-offset-4">Consulter BissaLab</Link>
               </p>
            </div>
         </div>

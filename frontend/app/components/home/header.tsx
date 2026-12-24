@@ -7,7 +7,7 @@ import { useSelector } from 'react-redux';
 import type { RootState } from '../../../redux/store';
 
 const Header = () => {
-  const [activeItem, setActiveItem] = useState('Home');
+  const [activeItem, setActiveItem] = useState('Accueil');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
@@ -20,11 +20,12 @@ const Header = () => {
   const isLoggedIn = useSelector((state: RootState) => state.auth.isLoggedIn);
 
   const navItems = [
-    { name: 'Home', href: '/' },
-    { name: 'A propos', href: '#about' },
-    { name: 'solution', href: '/solutions' },
-    { name: 'Secteur', href: '#secteurs' },
-    { name: 'Produit', href: '#produits' },
+    { name: 'Accueil', href: '/' },
+    { name: 'À propos', href: '/#about' },
+    { name: 'Solutions', href: '/solutions' },
+    { name: 'Secteurs', href: '/#secteurs' },
+    { name: 'Offres', href: '/#produits' },
+    { name: 'العربية', href: '/ar' },
     ...(isLoggedIn ? [{ name: 'Dashboard', href: '/dashboard' }] : []),
   ];
 
@@ -47,13 +48,13 @@ const Header = () => {
           <nav className="hidden lg:flex items-center gap-10">
             <Link 
               href="/" 
-              onClick={() => setActiveItem('Home')} 
+              onClick={() => setActiveItem('Accueil')} 
               className={`text-[13px] font-bold uppercase tracking-wider transition-colors relative py-2 
-              ${activeItem === 'Home' ? 'text-[#2D2D2D]' : 'text-gray-500 hover:text-[#00674F]'}`}
+              ${activeItem === 'Accueil' ? 'text-[#2D2D2D]' : 'text-gray-500 hover:text-[#00674F]'}`}
             >
-              Home
+              Accueil
               {/* Active Indicator: Emerald Green */}
-              {activeItem === 'Home' && <span className="absolute -bottom-1 left-0 w-full h-1 bg-[#00674F] rounded-full" />}
+              {activeItem === 'Accueil' && <span className="absolute -bottom-1 left-0 w-full h-1 bg-[#00674F] rounded-full" />}
             </Link>
 
             <div 
@@ -67,7 +68,7 @@ const Header = () => {
 
               <div className={`absolute top-full -left-4 w-64 bg-white shadow-2xl rounded-2xl border border-gray-100 p-2 transition-all duration-200 origin-top ${isDropdownOpen ? 'opacity-100 scale-100 visible' : 'opacity-0 scale-95 invisible'}`}>
                   <p className="px-4 py-2 text-[10px] font-black text-gray-400 uppercase tracking-[0.15em]">Expertises</p>
-                  <Link href="#about" className="px-4 py-2 text-[10px] font-black text-[#2E6F40] uppercase tracking-[0.2em] mb-2 hover:underline">Présentation Générale</Link>
+                  <Link href="/#about" className="px-4 py-2 text-[10px] font-black text-[#2E6F40] uppercase tracking-[0.2em] mb-2 hover:underline">Présentation Générale</Link>
 
                   {pillars.map((pillar) => (
                     <Link 

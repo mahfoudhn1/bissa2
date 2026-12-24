@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import { 
   ClipboardCheck, 
   Users, 
@@ -166,12 +167,12 @@ const BissaSolutionsPage = () => {
               </div>
 
               <div className="flex flex-col gap-4">
-                <button className="bg-[#00674F] text-white px-12 py-6 rounded-full font-black uppercase tracking-widest text-sm hover:bg-white hover:text-[#083344] transition-all shadow-xl active:scale-95 text-center">
+                <a href={`https://wa.me/213697228406?text=${encodeURIComponent("Bonjour, je souhaite demander un audit BissaLab.")}`} target="_blank" rel="noopener noreferrer" className="bg-[#00674F] text-white px-12 py-6 rounded-full font-black uppercase tracking-widest text-sm hover:bg-white hover:text-[#083344] transition-all shadow-xl active:scale-95 text-center">
                   Demander un Audit BissaLab
-                </button>
-                <button className="bg-white/5 backdrop-blur-md border border-white/10 text-white px-12 py-6 rounded-full font-black uppercase tracking-widest text-sm hover:bg-white/10 transition-all text-center">
-                  Consulter les Tarifs
-                </button>
+                </a>
+                <Link href="/#produits" className="bg-white/5 backdrop-blur-md border border-white/10 text-white px-12 py-6 rounded-full font-black uppercase tracking-widest text-sm hover:bg-white/10 transition-all text-center">
+                  Voir nos offres
+                </Link>
               </div>
             </div>
           </div>
