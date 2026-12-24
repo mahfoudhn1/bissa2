@@ -9,8 +9,8 @@ const AboutSection = () => {
   const { t, l } = useLang();
   const pillars = [
     { id: '01', title: 'BissaLab', subtitle: t("Expertise Homologuée"), desc: t("Bureau d’études agréé par le Ministère de l’Environnement."), icon: <Beaker size={28} />, href: l("/bissalab"), color: "bg-[#F4F4F1]" },
-    { id: '02', title: 'BissaLink', subtitle: t("Traçabilité Digitale"), desc: t("Digitalisation de la gestion de vos déchets en temps réel."), icon: <Globe size={28} />, href: l("/bissatrack"), color: "bg-[#2E6F40]" },
-    { id: '03', title: 'BissaCycle', subtitle: t("Logistique & Valorisation"), desc: t("Transformation physique à Chlef via notre propre flotte."), icon: <Truck size={28} />, href: l("/bissacycle"), color: "bg-[#F4F4F1]" },
+    { id: '02', title: 'BissaLink', subtitle: t("Traçabilité Digitale"), desc: t("Un outil pour suivre vos déchets et préparer vos rapports."), icon: <Globe size={28} />, href: l("/bissatrack"), color: "bg-[#2E6F40]" },
+    { id: '03', title: 'BissaCycle', subtitle: t("Logistique & Valorisation"), desc: t("Collecte par notre camion et nos collecteurs conventionnés, recyclage à Chettia."), icon: <Truck size={28} />, href: l("/bissacycle"), color: "bg-[#F4F4F1]" },
   ];
 
   return (
@@ -67,7 +67,7 @@ const AboutSection = () => {
             </div>
             <div>
               <h4 className="text-white text-3xl font-black uppercase tracking-tighter">{t("Unité de Valorisation Intégrée")}</h4>
-              <p className="text-blue-100/60 font-medium text-lg">{t("Traçabilité totale garantie.")}</p>
+              <p className="text-blue-100/60 font-medium text-lg">{t("Tri, pressage et recyclage dans notre atelier.")}</p>
             </div>
           </div>
           <Link href={l("/#contact")} className="group bg-white text-[#083344] px-12 py-5 rounded-full font-black uppercase tracking-widest hover:bg-[#00674F] hover:text-white transition-all flex items-center gap-4">

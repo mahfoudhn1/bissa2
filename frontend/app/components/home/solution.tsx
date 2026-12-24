@@ -25,7 +25,7 @@ const SolutionsSection = () => {
     {
       id: '03',
       title: t("Collecte & Logistique"),
-      desc: t("Évacuation optimisée par notre propre flotte motorisée."),
+      desc: t("Collecte par notre camion et nos collecteurs conventionnés."),
       icon: <Truck size={28} />,
       color: 'bg-[#F4F4F1]'
     },
@@ -38,8 +38,8 @@ const SolutionsSection = () => {
     },
     {
       id: '05',
-      title: t("Traçabilité Dynamique"),
-      desc: t("Contrôle total en temps réel grâce au service BissaLink."),
+      title: t("Traçabilité"),
+      desc: t("Suivi des collectes et des quantités avec BissaLink."),
       icon: <BarChart3 size={28} />,
       color: 'bg-[#2E6F40]' // Keep Forest Green brand signature
     },

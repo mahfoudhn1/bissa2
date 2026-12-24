@@ -42,9 +42,9 @@ const BissaSolutionsPage = () => {
     {
       id: "03",
       title: t("Logistique Adaptée"),
-      subTitle: t("Réactivité Pro"),
-      description: t("Évacuation de vos matières selon votre rythme de production avec une flotte dédiée."),
-      features: [t("Gestion par flotte propre"), t("Réactivité sous 24h/48h")],
+      subTitle: t("Collecte planifiée"),
+      description: t("Collecte de vos matières selon votre rythme de production."),
+      features: [t("Notre camion et nos collecteurs conventionnés"), t("Fréquence fixée après la visite")],
       icon: <Truck size={28} />,
       accent: "text-[#00674F]"
     },
@@ -59,9 +59,9 @@ const BissaSolutionsPage = () => {
     },
     {
       id: "05",
-      title: t("Traçabilité Live"),
+      title: t("Suivi des déchets"),
       subTitle: "BissaLink",
-      description: t("Contrôle total sur vos données environnementales en temps réel via votre portail dédié."),
+      description: t("Suivi des quantités collectées par type de déchet, avec des rapports sur demande."),
       features: [t("Rapports périodiques"), t("Suivi multi-établissements")],
       icon: <Target size={28} />,
       accent: "text-[#00674F]"

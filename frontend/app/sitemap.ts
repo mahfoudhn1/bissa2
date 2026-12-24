@@ -18,6 +18,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/bissacycle`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE}/bissatrack`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/solutions`,  lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/secteurs`,   lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/ar/secteurs`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     // Ajouter /contact quand la page existera (actuellement 404)
   ];
 }

@@ -48,7 +48,7 @@ const BissaLinkPage = () => {
                 <div className="bg-[#2D2D2D] text-white p-10 rounded-[40px] shadow-2xl max-w-sm border-t-4 border-[#2E6F40]">
                     <Monitor className="text-[#2E6F40] mb-4" size={32} />
                     <p className="text-sm font-bold leading-relaxed">
-                      {t("\"Une interface unique pour piloter 100% de vos flux de déchets en temps réel.\"")}
+                      {t("\"Un seul outil pour suivre vos déchets et préparer vos rapports.\"")}
                     </p>
                 </div>
             </div>
@@ -74,7 +74,7 @@ const BissaLinkPage = () => {
               { 
                 icon: <BarChart />, 
                 title: t("Audit Permanent"), 
-                desc: t("Agrégation en temps réel des bordereaux, factures et certificats. Chaque kilo est tracé."),
+                desc: t("Bordereaux, quantités et certificats réunis au même endroit."),
                 color: "bg-white",
                 accent: "text-[#2E6F40]"
               },

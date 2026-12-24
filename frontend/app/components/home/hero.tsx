@@ -29,7 +29,7 @@ const Hero = () => {
           </h1>
 
           <p className="reveal-item text-lg text-gray-600 max-w-lg font-medium leading-relaxed">
-            {t("Bissa accompagne les entreprises dans la gestion intelligente de leurs déchets avec des solutions sur-mesure et un suivi 100% digitalisé.")}
+            {t("Bissa accompagne les entreprises dans la gestion de leurs déchets, avec des solutions sur mesure et un suivi clair des quantités collectées.")}
           </p>
 
           <div className="reveal-item flex flex-wrap items-center gap-5">

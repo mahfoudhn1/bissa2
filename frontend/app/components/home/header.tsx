@@ -4,12 +4,16 @@ import React, { useState } from 'react';
 import { useLang } from '../../i18n';
 import { Phone, Menu, X, ChevronDown, Beaker, Globe, Truck, FileText } from 'lucide-react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useSelector } from 'react-redux';
 import type { RootState } from '../../../redux/store';
 
 const Header = () => {
   const { t, l, isAr, otherLang } = useLang();
-  const [activeItem, setActiveItem] = useState('Accueil');
+  const path = (usePathname() ?? '/').replace(/^\/ar(?=\/|$)/, '') || '/';
+  const [clickedItem, setActiveItem] = useState('Accueil');
+  const activeItem = path === '/' ? clickedItem : path === '/secteurs' ? 'Secteurs' : path === '/solutions' ? 'Solutions' : '';
+  const quoteLink = `https://wa.me/213697228406?text=${encodeURIComponent(t("Bonjour, je souhaite un devis pour la gestion des déchets de mon entreprise."))}`;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
@@ -26,7 +30,7 @@ const Header = () => {
     { name: 'Accueil', href: l("/") },
     { name: 'À propos', href: l("/#about") },
     { name: 'Solutions', href: l("/solutions") },
-    { name: 'Secteurs', href: l("/#secteurs") },
+    { name: 'Secteurs', href: l("/secteurs") },
     { name: 'Offres', href: l("/#produits") },
     ...(isLoggedIn ? [{ name: 'Dashboard', href: l("/dashboard") }] : []),
   ];
@@ -117,9 +121,9 @@ const Header = () => {
               {t("Dashboard")}
             </Link>
           ) : (
-            <Link href={l("/login")} className="hidden md:block bg-[#083344] hover:bg-[#00674F] text-white transition-all px-8 py-2.5 rounded-full text-[13px] font-black uppercase tracking-tight">
-              {t("Se connecter")}
-            </Link>
+            <a href={quoteLink} target="_blank" rel="noopener noreferrer" className="hidden md:block whitespace-nowrap bg-[#083344] hover:bg-[#00674F] text-white transition-all px-8 py-2.5 rounded-full text-[13px] font-black uppercase tracking-tight">
+              {t("Demander un devis")}
+            </a>
           )}
           
           {/* Changement de langue */}
@@ -172,13 +176,9 @@ const Header = () => {
                 {t("Tableau de bord")}
               </Link>
             ) : (
-              <Link 
-                href={l("/login")} 
-                onClick={() => setIsMenuOpen(false)}
-                className="text-lg font-bold text-[#2D2D2D] border-b border-gray-100 pb-2 hover:text-[#00674F]"
-              >
-                {t("Se connecter")}
-              </Link>
+              <a href={quoteLink} target="_blank" rel="noopener noreferrer" onClick={() => setIsMenuOpen(false)} className="text-lg font-bold text-[#2D2D2D] border-b border-gray-100 pb-2 hover:text-[#00674F]">
+                {t("Demander un devis")}
+              </a>
             )}
             {/* Mobile CTA: Petrol Blue */}
             <div className="mt-4 p-6 bg-[#083344] rounded-[24px] text-white">
