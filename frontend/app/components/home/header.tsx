@@ -17,7 +17,7 @@ const Header = () => {
     { name: 'BissaLab', href: l("/bissalab"), icon: <Beaker size={18} /> },
     { name: 'BissaLink', href: l("/bissatrack"), icon: <Globe size={18} /> },
     { name: 'BissaCycle', href: l("/bissacycle"), icon: <Truck size={18} /> },
-    ...(isAr ? [{ name: 'رخصة الاستغلال', href: '/ar/rukhsat-istighlal', icon: <FileText size={18} /> }] : []),
+    { name: t("Autorisation d'exploitation"), href: l("/autorisation-exploitation"), icon: <FileText size={18} /> },
   ];
 
   const isLoggedIn = useSelector((state: RootState) => state.auth.isLoggedIn);

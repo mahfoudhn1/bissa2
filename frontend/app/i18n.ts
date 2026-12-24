@@ -17,8 +17,7 @@ export function useLang() {
     return href.startsWith("/#") ? `/ar${href.slice(1)}` : `/ar${href}`;
   };
 
-  let otherLang = isAr ? pathname.slice(3) || "/" : pathname === "/" ? "/ar" : `/ar${pathname}`;
-  if (pathname === "/ar/rukhsat-istighlal") otherLang = "/bissalab";
+  const otherLang = isAr ? pathname.slice(3) || "/" : pathname === "/" ? "/ar" : `/ar${pathname}`;
 
   return { isAr, t, l, otherLang };
 }

@@ -30,6 +30,7 @@ export const AR: Record<string, string> = {
   "Offres": "عروضنا",
   "Entreprise": "المؤسسة",
   "Contact": "اتصل بنا",
+  "Autorisation d'exploitation": "رخصة الاستغلال",
   "Actualités": "المستجدات",
   "Newsletter": "النشرة الإخبارية",
   "Email": "بريدكم",

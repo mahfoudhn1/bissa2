@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Phone, Mail, MapPin, Facebook, Linkedin, Instagram, ArrowRight } from 'lucide-react';
 
 const Footer = () => {
-  const { t, l, isAr } = useLang();
+  const { t, l } = useLang();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -90,7 +90,7 @@ const Footer = () => {
               <ul className="space-y-4 text-sm font-bold text-gray-500">
                 <li><Link href={l("/#contact")} className="hover:text-[#00674F] transition-colors">{t("Contact")}</Link></li>
                 <li><a href="https://www.facebook.com/p/Bissa-Environnement-61585942101961/" className="hover:text-[#00674F] transition-colors">{t("Actualités")}</a></li>
-                {isAr && <li><Link href="/ar/rukhsat-istighlal" className="hover:text-[#00674F] transition-colors">رخصة الاستغلال</Link></li>}
+                <li><Link href={l("/autorisation-exploitation")} className="hover:text-[#00674F] transition-colors">{t("Autorisation d'exploitation")}</Link></li>
               </ul>
             </div>
             <div className="col-span-2 md:col-span-1">
