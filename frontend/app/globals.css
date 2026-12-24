@@ -25,3 +25,11 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+
+/* Version arabe : lettres attachées, interligne plus haut, flèches inversées */
+.site-ar, .site-ar * { letter-spacing: 0 !important; font-style: normal !important; }
+.site-ar .font-sans { font-family: inherit; }
+.site-ar h1, .site-ar h2, .site-ar h3 { line-height: 1.35 !important; }
+.site-ar .lucide-arrow-right { transform: scaleX(-1); }
+@media (max-width: 640px) { .site-ar #home .text-4xl { font-size: 1.75rem; white-space: nowrap; } }

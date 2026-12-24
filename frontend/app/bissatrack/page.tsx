@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import { useLang } from '../i18n';
 import { 
   BarChart, 
   Database, 
@@ -17,6 +18,7 @@ import Footer from '../components/home/footer';
 import Header from '../components/home/header';
 
 const BissaLinkPage = () => {
+  const { t } = useLang();
   return (
     <div className="bg-white min-h-screen font-sans selection:bg-[#2E6F40] selection:text-white">
       <Header/>
@@ -29,16 +31,16 @@ const BissaLinkPage = () => {
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="flex items-center gap-3 mb-8">
             <div className="w-12 h-1.5 bg-[#2E6F40] rounded-full" />
-            <span className="text-[#2D2D2D] font-black uppercase tracking-[0.2em] text-[11px]">Infrastructure Numérique</span>
+            <span className="text-[#2D2D2D] font-black uppercase tracking-[0.2em] text-[11px]">{t("Infrastructure Numérique")}</span>
           </div>
           
           <div className="grid lg:grid-cols-2 gap-12 items-end">
             <div>
                 <h1 className="text-6xl md:text-9xl font-black uppercase leading-[0.85] text-[#2D2D2D] tracking-tighter mb-10">
-                  Bissa<br /><span className="text-[#2E6F40]">Link.</span>
+                  Bissa<br /><span className="text-[#2E6F40]">{t("Link.")}</span>
                 </h1>
                 <p className="text-gray-500 max-w-xl text-xl font-medium leading-relaxed">
-                  L&apos;outil souverain de contrôle de votre conformité et de votre rentabilité. En centralisant chaque donnée à la source, nous éliminons l&apos;approximation.
+                  {t("L'outil souverain de contrôle de votre conformité et de votre rentabilité. En centralisant chaque donnée à la source, nous éliminons l'approximation.")}
                 </p>
             </div>
             <div className="flex justify-end lg:pb-4">
@@ -46,7 +48,7 @@ const BissaLinkPage = () => {
                 <div className="bg-[#2D2D2D] text-white p-10 rounded-[40px] shadow-2xl max-w-sm border-t-4 border-[#2E6F40]">
                     <Monitor className="text-[#2E6F40] mb-4" size={32} />
                     <p className="text-sm font-bold leading-relaxed">
-                      &quot;Une interface unique pour piloter 100% de vos flux de déchets en temps réel.&quot;
+                      {t("\"Une interface unique pour piloter 100% de vos flux de déchets en temps réel.\"")}
                     </p>
                 </div>
             </div>
@@ -59,11 +61,11 @@ const BissaLinkPage = () => {
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row items-end justify-between mb-16 gap-6">
             <h2 className="text-4xl md:text-5xl font-black uppercase text-[#2D2D2D] tracking-tighter leading-none">
-              L&apos;Excellence par <br /><span className="text-gray-400">la Donnée</span>
+              {t("L'Excellence par")}{' '}<br /><span className="text-gray-400">{t("la Donnée")}</span>
             </h2>
             <div className="bg-white px-6 py-3 rounded-full border border-gray-200 flex items-center gap-3 shadow-sm">
                 <Database size={18} className="text-[#2E6F40]" />
-                <span className="text-[11px] font-black uppercase tracking-widest text-[#2D2D2D]">SaaS Architecture</span>
+                <span className="text-[11px] font-black uppercase tracking-widest text-[#2D2D2D]">{t("SaaS Architecture")}</span>
             </div>
           </div>
 
@@ -71,23 +73,23 @@ const BissaLinkPage = () => {
             {[
               { 
                 icon: <BarChart />, 
-                title: "Audit Permanent", 
-                desc: "Agrégation en temps réel des bordereaux, factures et certificats. Chaque kilo est tracé.",
+                title: t("Audit Permanent"), 
+                desc: t("Agrégation en temps réel des bordereaux, factures et certificats. Chaque kilo est tracé."),
                 color: "bg-white",
                 accent: "text-[#2E6F40]"
               },
               { 
                 icon: <Layers />, 
-                title: "Multi-Sites", 
-                desc: "Comparez les performances de vos différents sites et harmonisez vos processus groupe.",
+                title: t("Multi-Sites"), 
+                desc: t("Comparez les performances de vos différents sites et harmonisez vos processus groupe."),
                 color: "bg-[#2E6F40]", // Dominate color
                 isDark: true,
                 accent: "text-white"
               },
               { 
                 icon: <ShieldCheck />, 
-                title: "Transparence", 
-                desc: "Rapports de conformité réglementaire prêts pour l'audit vis-à-vis des autorités.",
+                title: t("Transparence"), 
+                desc: t("Rapports de conformité réglementaire prêts pour l'audit vis-à-vis des autorités."),
                 color: "bg-white",
                 accent: "text-[#2E6F40]"
               }
@@ -109,19 +111,19 @@ const BissaLinkPage = () => {
         <div className="max-w-7xl mx-auto">
           <div className="mb-20 text-center">
             <h2 className="text-5xl md:text-7xl font-black uppercase text-[#2D2D2D] tracking-tighter mb-4">
-              Decision <span className="text-[#2E6F40]">Logic</span>
+              {t("Decision")}{' '}<span className="text-[#2E6F40]">{t("Logic")}</span>
             </h2>
             <p className="text-gray-400 font-black uppercase tracking-[0.25em] text-[11px]">
-              4 Piliers Stratégiques de Pilotage
+              {t("4 Piliers Stratégiques de Pilotage")}
             </p>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-6">
             {[
-              { icon: <Scale />, id: '01', title: 'Masse Critique', desc: 'Monitoring précis des tonnages pour ajuster vos rotations logistiques.' },
-              { icon: <Recycle />, id: '02', title: 'Indice de Valorisation', desc: 'Analyse fine de la qualité du tri pour maximiser la transformation.' },
-              { icon: <Leaf />, id: '03', title: 'Bilan Décarbonation', desc: 'Conversion automatique de vos données en tonnes de CO2 évitées (RSE).' },
-              { icon: <LineChart />, id: '04', title: 'Optimisation Financière', desc: 'Visualisation des ratios coûts/économies pour transformer vos déchets en profit.' }
+              { icon: <Scale />, id: '01', title: t("Masse Critique"), desc: t("Monitoring précis des tonnages pour ajuster vos rotations logistiques.") },
+              { icon: <Recycle />, id: '02', title: t("Indice de Valorisation"), desc: t("Analyse fine de la qualité du tri pour maximiser la transformation.") },
+              { icon: <Leaf />, id: '03', title: t("Bilan Décarbonation"), desc: t("Conversion automatique de vos données en tonnes de CO2 évitées (RSE).") },
+              { icon: <LineChart />, id: '04', title: t("Optimisation Financière"), desc: t("Visualisation des ratios coûts/économies pour transformer vos déchets en profit.") }
             ].map((kpi, idx) => (
               <div key={idx} className="flex flex-col md:flex-row gap-8 p-10 rounded-[40px] bg-white border border-gray-100 hover:border-[#2E6F40] transition-all group shadow-hover">
                 <div className="w-20 h-20 bg-[#F4F4F1] rounded-3xl flex items-center justify-center text-[#2D2D2D] group-hover:bg-[#2E6F40] group-hover:text-white transition-all shrink-0 shadow-sm">
@@ -147,12 +149,12 @@ const BissaLinkPage = () => {
                     <ShieldCheck size={40} className="text-white" />
                 </div>
                 <div>
-                    <h4 className="text-white text-2xl font-black uppercase tracking-tighter">Sécurité Industrielle</h4>
-                    <p className="text-gray-400 font-medium">Garantie d&apos;intégrité et confidentialité SaaS.</p>
+                    <h4 className="text-white text-2xl font-black uppercase tracking-tighter">{t("Sécurité Industrielle")}</h4>
+                    <p className="text-gray-400 font-medium">{t("Garantie d'intégrité et confidentialité SaaS.")}</p>
                 </div>
             </div>
-            <a href={`https://wa.me/213697228406?text=${encodeURIComponent("Bonjour, je souhaite une démonstration de BissaLink.")}`} target="_blank" rel="noopener noreferrer" className="bg-[#2E6F40] text-white px-12 py-5 rounded-full font-black uppercase tracking-widest text-xs flex items-center gap-4 hover:bg-white hover:text-[#2E6F40] transition-all shadow-lg">
-                Demander une démo <ArrowRight size={18} />
+            <a href={`https://wa.me/213697228406?text=${encodeURIComponent(t("Bonjour, je souhaite une démonstration de BissaLink."))}`} target="_blank" rel="noopener noreferrer" className="bg-[#2E6F40] text-white px-12 py-5 rounded-full font-black uppercase tracking-widest text-xs flex items-center gap-4 hover:bg-white hover:text-[#2E6F40] transition-all shadow-lg">
+                {t("Demander une démo")}{' '}<ArrowRight size={18} />
             </a>
           </div>
         </div>

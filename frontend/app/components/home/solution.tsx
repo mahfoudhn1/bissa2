@@ -1,50 +1,52 @@
 "use client";
 
 import React from 'react';
+import { useLang } from '../../i18n';
 import { Settings, Users, Truck, RotateCcw, BarChart3, ShieldCheck, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 const SolutionsSection = () => {
+  const { t, l } = useLang();
   const solutions = [
     {
       id: '01',
-      title: 'Diagnostic & Ingénierie',
-      desc: 'Audit technique complet et analyse de gisement par BissaLab.',
+      title: t("Diagnostic & Ingénierie"),
+      desc: t("Audit technique complet et analyse de gisement par BissaLab."),
       icon: <Settings size={28} />,
       color: 'bg-[#F4F4F1]'
     },
     {
       id: '02',
-      title: 'Formation',
-      desc: 'Instaurer une culture du tri sélectif auprès de vos collaborateurs.',
+      title: t("Formation"),
+      desc: t("Instaurer une culture du tri sélectif auprès de vos collaborateurs."),
       icon: <Users size={28} />,
       color: 'bg-white'
     },
     {
       id: '03',
-      title: 'Collecte & Logistique',
-      desc: 'Évacuation optimisée par notre propre flotte motorisée.',
+      title: t("Collecte & Logistique"),
+      desc: t("Évacuation optimisée par notre propre flotte motorisée."),
       icon: <Truck size={28} />,
       color: 'bg-[#F4F4F1]'
     },
     {
       id: '04',
-      title: 'Valorisation Industrielle',
-      desc: 'Transformation des plastiques en ressources via BissaCycle.',
+      title: t("Valorisation Industrielle"),
+      desc: t("Transformation des plastiques en ressources via BissaCycle."),
       icon: <RotateCcw size={28} />,
       color: 'bg-white'
     },
     {
       id: '05',
-      title: 'Traçabilité Dynamique',
-      desc: 'Contrôle total en temps réel grâce au service BissaLink.',
+      title: t("Traçabilité Dynamique"),
+      desc: t("Contrôle total en temps réel grâce au service BissaLink."),
       icon: <BarChart3 size={28} />,
       color: 'bg-[#2E6F40]' // Keep Forest Green brand signature
     },
     {
       id: '06',
-      title: 'Certification & RSE',
-      desc: 'Certificats annuels et calcul d’impact CO2 pour votre image.',
+      title: t("Certification & RSE"),
+      desc: t("Certificats annuels et calcul d’impact CO2 pour votre image."),
       icon: <ShieldCheck size={28} />,
       color: 'bg-white'
     },
@@ -60,19 +62,19 @@ const SolutionsSection = () => {
             <div className="flex items-center gap-3 mb-6">
               <div className="w-12 h-1.5 bg-[#00674F] rounded-full"></div> {/* Emerald */}
               <span className="text-[#2D2D2D] font-black uppercase tracking-[0.2em] text-[11px]">
-                Notre Savoir-Faire
+                {t("Notre Savoir-Faire")}
               </span>
             </div>
             <h2 className="text-5xl md:text-7xl font-black text-[#2D2D2D] tracking-tighter uppercase leading-[0.9]">
-              Un Accompagnement <br />
-              <span className="text-gray-300">Bout en Bout</span>
+              {t("Un Accompagnement")}{' '}<br />
+              <span className="text-gray-300">{t("Bout en Bout")}</span>
             </h2>
           </div>
           <Link 
-            href="/solutions" 
+            href={l("/solutions")} 
             className="inline-flex items-center gap-4 bg-[#083344] text-white hover:bg-[#00674F] px-10 py-5 rounded-full transition-all duration-300 shadow-lg group"
           >
-            <span className="font-black uppercase tracking-widest text-xs">Découvrir le parcours</span>
+            <span className="font-black uppercase tracking-widest text-xs">{t("Découvrir le parcours")}</span>
             <ArrowRight size={20} className="group-hover:translate-x-2 transition-transform" />
           </Link>
         </div>

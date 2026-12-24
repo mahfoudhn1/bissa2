@@ -2,6 +2,7 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import { X } from "lucide-react";
+import { useLang } from "../i18n";
 
 type Props = {
   children: ReactNode;
@@ -11,7 +12,8 @@ type Props = {
 };
 
 // Bouton qui lit la vidéo BissaLab dans une fenêtre par-dessus la page
-export default function VideoButton({ children, className, label, closeLabel = "Fermer la vidéo" }: Props) {
+export default function VideoButton({ children, className, label, closeLabel }: Props) {
+  const { t } = useLang();
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
 
@@ -48,7 +50,7 @@ export default function VideoButton({ children, className, label, closeLabel = "
             <button
               type="button"
               onClick={close}
-              aria-label={closeLabel}
+              aria-label={closeLabel ?? t("Fermer la vidéo")}
               className="absolute right-3 top-3 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white text-[#083344] shadow-lg"
             >
               <X size={22} />

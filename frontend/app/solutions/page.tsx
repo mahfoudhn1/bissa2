@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import { useLang } from '../i18n';
 import Link from 'next/link';
 import { 
   ClipboardCheck, 
@@ -18,58 +19,59 @@ import Header from '../components/home/header';
 import Footer from '../components/home/footer';
 
 const BissaSolutionsPage = () => {
+  const { t, l } = useLang();
   const solutions = [
     {
       id: "01",
-      title: "Diagnostic & Ingénierie",
+      title: t("Diagnostic & Ingénierie"),
       subTitle: "BissaLab",
-      description: "Audit technique complet sur site pour quantifier vos gisements et définir vos besoins réels.",
-      features: ["Analyse de gisement précise", "Schéma d'implantation", "Planification logistique"],
+      description: t("Audit technique complet sur site pour quantifier vos gisements et définir vos besoins réels."),
+      features: [t("Analyse de gisement précise"), t("Schéma d'implantation"), t("Planification logistique")],
       icon: <ClipboardCheck size={28} />,
       accent: "text-[#00674F]"
     },
     {
       id: "02",
-      title: "Formation Interne",
-      subTitle: "L'Humain au cœur",
-      description: "Nous formons vos équipes pour instaurer une culture du tri sélectif efficace à la source.",
-      features: ["Sensibilisation environnementale", "Ateliers pratiques de tri"],
+      title: t("Formation Interne"),
+      subTitle: t("L'Humain au cœur"),
+      description: t("Nous formons vos équipes pour instaurer une culture du tri sélectif efficace à la source."),
+      features: [t("Sensibilisation environnementale"), t("Ateliers pratiques de tri")],
       icon: <Users size={28} />,
       accent: "text-[#083344]"
     },
     {
       id: "03",
-      title: "Logistique Adaptée",
-      subTitle: "Réactivité Pro",
-      description: "Évacuation de vos matières selon votre rythme de production avec une flotte dédiée.",
-      features: ["Gestion par flotte propre", "Réactivité sous 24h/48h"],
+      title: t("Logistique Adaptée"),
+      subTitle: t("Réactivité Pro"),
+      description: t("Évacuation de vos matières selon votre rythme de production avec une flotte dédiée."),
+      features: [t("Gestion par flotte propre"), t("Réactivité sous 24h/48h")],
       icon: <Truck size={28} />,
       accent: "text-[#00674F]"
     },
     {
       id: "04",
-      title: "Valorisation Matière",
+      title: t("Valorisation Matière"),
       subTitle: "BissaCycle",
-      description: "Transformation des déchets en ressources secondaires (granulation, lavage, broyage).",
-      features: ["Seconde vie garantie", "Réduction déchets ultimes"],
+      description: t("Transformation des déchets en ressources secondaires (granulation, lavage, broyage)."),
+      features: [t("Seconde vie garantie"), t("Réduction déchets ultimes")],
       icon: <Factory size={28} />,
       accent: "text-[#083344]"
     },
     {
       id: "05",
-      title: "Traçabilité Live",
+      title: t("Traçabilité Live"),
       subTitle: "BissaLink",
-      description: "Contrôle total sur vos données environnementales en temps réel via votre portail dédié.",
-      features: ["Rapports périodiques", "Suivi multi-établissements"],
+      description: t("Contrôle total sur vos données environnementales en temps réel via votre portail dédié."),
+      features: [t("Rapports périodiques"), t("Suivi multi-établissements")],
       icon: <Target size={28} />,
       accent: "text-[#00674F]"
     },
     {
       id: "06",
-      title: "Impact & Certification",
-      subTitle: "Validation RSE",
-      description: "Validation officielle de vos efforts par des certificats annuels et indicateurs d'impact.",
-      features: ["Certificat de recyclage", "Bilan CO2 économisé"],
+      title: t("Impact & Certification"),
+      subTitle: t("Validation RSE"),
+      description: t("Validation officielle de vos efforts par des certificats annuels et indicateurs d'impact."),
+      features: [t("Certificat de recyclage"), t("Bilan CO2 économisé")],
       icon: <Award size={28} />,
       accent: "text-[#083344]"
     }
@@ -87,13 +89,13 @@ const BissaSolutionsPage = () => {
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="flex items-center gap-3 mb-8">
             <div className="w-12 h-1.5 bg-[#00674F] rounded-full" />
-            <span className="text-white/60 font-black uppercase tracking-[0.3em] text-[11px]">Cycle de Valeur</span>
+            <span className="text-white/60 font-black uppercase tracking-[0.3em] text-[11px]">{t("Cycle de Valeur")}</span>
           </div>
           <h1 className="text-6xl md:text-9xl font-black uppercase leading-[0.8] text-white tracking-tighter mb-10">
-            Solutions<br /><span className="text-[#00674F]">Bout en Bout.</span>
+            {t("Solutions")}<br /><span className="text-[#00674F]">{t("Bout en Bout.")}</span>
           </h1>
-          <p className="text-xl text-blue-100/60 max-w-3xl font-medium leading-relaxed border-l-4 border-[#00674F] pl-8">
-            BissaEnvironnement déploie une ingénierie complète pour transformer votre gestion des déchets. De l&apos;audit stratégique à la valorisation finale, nous sommes votre partenaire unique.
+          <p className="text-xl text-blue-100/60 max-w-3xl font-medium leading-relaxed border-s-4 border-[#00674F] ps-8">
+            {t("BissaEnvironnement déploie une ingénierie complète pour transformer votre gestion des déchets. De l'audit stratégique à la valorisation finale, nous sommes votre partenaire unique.")}
           </p>
         </div>
       </section>
@@ -136,7 +138,7 @@ const BissaSolutionsPage = () => {
                 </div>
 
                 <button className="pt-6 border-t border-gray-50 flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-[#083344] hover:text-[#00674F] transition-colors">
-                  Détails techniques <ArrowRight size={14} />
+                  {t("Détails techniques")}{' '}<ArrowRight size={14} />
                 </button>
               </div>
             ))}
@@ -156,22 +158,22 @@ const BissaSolutionsPage = () => {
               <div>
                 <div className="flex items-center gap-3 mb-6">
                   <Sparkles className="text-[#00674F]" size={24} />
-                  <span className="text-white font-black uppercase tracking-[0.3em] text-xs">Innovation Durable</span>
+                  <span className="text-white font-black uppercase tracking-[0.3em] text-xs">{t("Innovation Durable")}</span>
                 </div>
                 <h2 className="text-5xl md:text-7xl font-black uppercase text-white leading-[0.9] tracking-tighter">
-                  Prêt à <br /><span className="text-[#00674F]">Optimiser ?</span>
+                  {t("Prêt à")}{' '}<br /><span className="text-[#00674F]">{t("Optimiser ?")}</span>
                 </h2>
                 <p className="text-blue-100/60 mt-8 font-medium text-lg max-w-md">
-                  Rejoignez les leaders industriels qui transforment déjà leurs flux en performance économique.
+                  {t("Rejoignez les leaders industriels qui transforment déjà leurs flux en performance économique.")}
                 </p>
               </div>
 
               <div className="flex flex-col gap-4">
-                <a href={`https://wa.me/213697228406?text=${encodeURIComponent("Bonjour, je souhaite demander un audit BissaLab.")}`} target="_blank" rel="noopener noreferrer" className="bg-[#00674F] text-white px-12 py-6 rounded-full font-black uppercase tracking-widest text-sm hover:bg-white hover:text-[#083344] transition-all shadow-xl active:scale-95 text-center">
-                  Demander un Audit BissaLab
+                <a href={`https://wa.me/213697228406?text=${encodeURIComponent(t("Bonjour, je souhaite demander un audit BissaLab."))}`} target="_blank" rel="noopener noreferrer" className="bg-[#00674F] text-white px-12 py-6 rounded-full font-black uppercase tracking-widest text-sm hover:bg-white hover:text-[#083344] transition-all shadow-xl active:scale-95 text-center">
+                  {t("Demander un Audit BissaLab")}
                 </a>
-                <Link href="/#produits" className="bg-white/5 backdrop-blur-md border border-white/10 text-white px-12 py-6 rounded-full font-black uppercase tracking-widest text-sm hover:bg-white/10 transition-all text-center">
-                  Voir nos offres
+                <Link href={l("/#produits")} className="bg-white/5 backdrop-blur-md border border-white/10 text-white px-12 py-6 rounded-full font-black uppercase tracking-widest text-sm hover:bg-white/10 transition-all text-center">
+                  {t("Voir nos offres")}
                 </Link>
               </div>
             </div>

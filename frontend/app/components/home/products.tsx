@@ -1,19 +1,21 @@
 "use client";
 
 import React from 'react';
+import { useLang } from '../../i18n';
 import Link from 'next/link';
 import { Check, ArrowRight, Zap, Info, Package, Trash2, Truck, ClipboardList, Link2 } from 'lucide-react';
 
 const BissaProducts = () => {
+  const { t, l } = useLang();
   const plans = [
     {
       name: "LITE",
-      type: "Service Essentiel",
-      capacity: "Pack S",
+      type: t("Service Essentiel"),
+      capacity: t("Pack S"),
       includes: [
-        { label: "Bacs Plastiques", icon: <Package size={14} /> },
-        { label: "Bacs Carton", icon: <Package size={14} /> },
-        { label: "Suivi Collecte", icon: <Truck size={14} /> }
+        { label: t("Bacs Plastiques"), icon: <Package size={14} /> },
+        { label: t("Bacs Carton"), icon: <Package size={14} /> },
+        { label: t("Suivi Collecte"), icon: <Truck size={14} /> }
       ],
       color: "bg-[#F4F4F1]",
       textColor: "text-[#2D2D2D]",
@@ -21,12 +23,12 @@ const BissaProducts = () => {
     },
     {
       name: "BUREAU",
-      type: "Solution Tertiaire",
-      capacity: "Pack M",
+      type: t("Solution Tertiaire"),
+      capacity: t("Pack M"),
       includes: [
-        { label: "Bacs Carton", icon: <Package size={14} /> },
-        { label: "Bissa Certificat", icon: <ClipboardList size={14} /> },
-        { label: "Suivi Collecte", icon: <Truck size={14} /> },
+        { label: t("Bacs Carton"), icon: <Package size={14} /> },
+        { label: t("Bissa Certificat"), icon: <ClipboardList size={14} /> },
+        { label: t("Suivi Collecte"), icon: <Truck size={14} /> },
         { label: "BissaLink", icon: <Link2 size={14} /> }
       ],
       color: "bg-[#083344]", // Petrol Blue for professional Bureau feel
@@ -35,15 +37,15 @@ const BissaProducts = () => {
     },
     {
       name: "EXPERT",
-      type: "Accompagnement Total",
-      capacity: "Pack XL",
+      type: t("Accompagnement Total"),
+      capacity: t("Pack XL"),
       highlight: true,
       includes: [
-        { label: "Bacs Plastiques", icon: <Package size={14} /> },
-        { label: "Bacs Carton", icon: <Package size={14} /> },
-        { label: "Bennes Extérieures", icon: <Trash2 size={14} /> },
-        { label: "Bissa Certificat", icon: <ClipboardList size={14} /> },
-        { label: "Suivi Collecte", icon: <Truck size={14} /> },
+        { label: t("Bacs Plastiques"), icon: <Package size={14} /> },
+        { label: t("Bacs Carton"), icon: <Package size={14} /> },
+        { label: t("Bennes Extérieures"), icon: <Trash2 size={14} /> },
+        { label: t("Bissa Certificat"), icon: <ClipboardList size={14} /> },
+        { label: t("Suivi Collecte"), icon: <Truck size={14} /> },
         { label: "BissaLink Pro", icon: <Link2 size={14} /> }
       ],
       color: "bg-[#00674F]", // Emerald Green for the "All Services" Expert plan
@@ -61,15 +63,15 @@ const BissaProducts = () => {
           <div className="max-w-xl">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-1.5 bg-[#00674F] rounded-full" />
-              <span className="text-[#2D2D2D] font-black uppercase tracking-[0.2em] text-[11px]">Pricing & Infrastructure</span>
+              <span className="text-[#2D2D2D] font-black uppercase tracking-[0.2em] text-[11px]">{t("Pricing & Infrastructure")}</span>
             </div>
             <h2 className="text-5xl md:text-7xl font-black tracking-tighter text-[#2D2D2D] uppercase leading-[0.9]">
-              Nos <br />
-              <span className="text-gray-300">Offres.</span>
+              {t("Nos")}{' '}<br />
+              <span className="text-gray-300">{t("Offres.")}</span>
             </h2>
           </div>
-          <p className="text-gray-500 font-medium max-w-[350px] text-right md:mb-2 italic">
-            &quot;Une solution adaptée à chaque flux, du bureau à l&apos;industrie.&quot;
+          <p className="text-gray-500 font-medium max-w-[350px] text-end md:mb-2 italic">
+            {t("\"Une solution adaptée à chaque flux, du bureau à l'industrie.\"")}
           </p>
         </div>
 
@@ -82,7 +84,7 @@ const BissaProducts = () => {
             >
               {plan.highlight && (
                 <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#2D2D2D] text-white px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-widest whitespace-nowrap">
-                  Recommandé Expert
+                  {t("Recommandé Expert")}
                 </div>
               )}
 
@@ -111,8 +113,8 @@ const BissaProducts = () => {
                 ))}
               </div>
 
-              <a href={`https://wa.me/213697228406?text=${encodeURIComponent(`Bonjour, je souhaite un devis pour l'offre ${plan.name}.`)}`} target="_blank" rel="noopener noreferrer" className={`w-full py-6 rounded-full font-black uppercase tracking-widest text-[11px] flex items-center justify-center gap-3 transition-all duration-300 active:scale-95 ${plan.buttonStyle}`}>
-                Choisir cette offre
+              <a href={`https://wa.me/213697228406?text=${encodeURIComponent(`${t("Bonjour, je souhaite un devis pour l'offre")} ${plan.name}.`)}`} target="_blank" rel="noopener noreferrer" className={`w-full py-6 rounded-full font-black uppercase tracking-widest text-[11px] flex items-center justify-center gap-3 transition-all duration-300 active:scale-95 ${plan.buttonStyle}`}>
+                {t("Choisir cette offre")}
                 <ArrowRight size={18} />
               </a>
             </div>
@@ -126,7 +128,7 @@ const BissaProducts = () => {
                 <Info size={18} className="text-[#00674F]" />
               </div>
               <p className="text-sm font-bold text-[#2D2D2D] uppercase tracking-tighter">
-                Besoin d&apos;un audit spécifique ? <Link href="/bissalab" className="text-[#00674F] hover:underline underline-offset-4">Consulter BissaLab</Link>
+                {t("Besoin d'un audit spécifique ?")}{' '}<Link href={l("/bissalab")} className="text-[#00674F] hover:underline underline-offset-4">{t("Consulter BissaLab")}</Link>
               </p>
            </div>
         </div>

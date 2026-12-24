@@ -8,6 +8,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${BASE}/`,           lastModified: now, changeFrequency: "weekly",  priority: 1.0 },
     { url: `${BASE}/ar`,         lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE}/ar/rukhsat-istighlal`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE}/ar/bissalab`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE}/ar/bissacycle`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE}/ar/bissatrack`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/ar/solutions`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/bissalab`,   lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE}/bissacycle`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE}/bissatrack`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },

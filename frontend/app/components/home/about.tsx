@@ -1,14 +1,16 @@
 "use client";
 
 import React from 'react';
+import { useLang } from '../../i18n';
 import Link from 'next/link';
 import { Beaker, Globe, Truck, CheckCircle2, ArrowRight } from 'lucide-react';
 
 const AboutSection = () => {
+  const { t, l } = useLang();
   const pillars = [
-    { id: '01', title: 'BissaLab', subtitle: 'Expertise Homologuée', desc: "Bureau d’études agréé par le Ministère de l’Environnement.", icon: <Beaker size={28} />, href: "/bissalab", color: "bg-[#F4F4F1]" },
-    { id: '02', title: 'BissaLink', subtitle: 'Traçabilité Digitale', desc: "Digitalisation de la gestion de vos déchets en temps réel.", icon: <Globe size={28} />, href: "/bissatrack", color: "bg-[#2E6F40]" },
-    { id: '03', title: 'BissaCycle', subtitle: 'Logistique & Valorisation', desc: "Transformation physique à Chlef via notre propre flotte.", icon: <Truck size={28} />, href: "/bissacycle", color: "bg-[#F4F4F1]" },
+    { id: '01', title: 'BissaLab', subtitle: t("Expertise Homologuée"), desc: t("Bureau d’études agréé par le Ministère de l’Environnement."), icon: <Beaker size={28} />, href: l("/bissalab"), color: "bg-[#F4F4F1]" },
+    { id: '02', title: 'BissaLink', subtitle: t("Traçabilité Digitale"), desc: t("Digitalisation de la gestion de vos déchets en temps réel."), icon: <Globe size={28} />, href: l("/bissatrack"), color: "bg-[#2E6F40]" },
+    { id: '03', title: 'BissaCycle', subtitle: t("Logistique & Valorisation"), desc: t("Transformation physique à Chlef via notre propre flotte."), icon: <Truck size={28} />, href: l("/bissacycle"), color: "bg-[#F4F4F1]" },
   ];
 
   return (
@@ -19,15 +21,15 @@ const AboutSection = () => {
           <div className="max-w-2xl">
             <div className="flex items-center gap-3 mb-6">
               <span className="w-12 h-1.5 bg-[#00674F] rounded-full"></span>
-              <span className="text-[#2D2D2D] font-black uppercase tracking-[0.2em] text-[11px]">À Propos de Nous</span>
+              <span className="text-[#2D2D2D] font-black uppercase tracking-[0.2em] text-[11px]">{t("À Propos de Nous")}</span>
             </div>
             <h2 className="text-5xl md:text-7xl font-black leading-[0.9] text-[#2D2D2D] tracking-tighter">
-              L&apos;Expertise au service de <br />
-              <span className="text-gray-300">l&apos;Économie</span> <span className="underline decoration-[#00674F] decoration-8 underline-offset-[10px]">Circulaire</span>
+              {t("L'Expertise au service de")}{' '}<br />
+              <span className="text-gray-300">{t("l'Économie")}</span> <span className="underline decoration-[#00674F] decoration-8 underline-offset-[10px]">{t("Circulaire")}</span>
             </h2>
           </div>
           <div className="lg:max-w-sm">
-            <p className="text-gray-500 text-lg font-medium leading-relaxed">Depuis 2018, Bissa fusionne rigueur industrielle et innovation digitale.</p>
+            <p className="text-gray-500 text-lg font-medium leading-relaxed">{t("Depuis 2018, Bissa fusionne rigueur industrielle et innovation digitale.")}</p>
           </div>
         </div>
 
@@ -48,7 +50,7 @@ const AboutSection = () => {
               </div>
 
               <div className={`mt-10 flex items-center gap-2 font-black text-[11px] uppercase tracking-widest ${pillar.color === 'bg-[#2E6F40]' ? 'text-white' : 'text-[#2D2D2D]'}`}>
-                En savoir plus 
+                {t("En savoir plus")} 
                 <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center group-hover:bg-[#083344] group-hover:text-white transition-all shadow-sm">
                     <ArrowRight size={14} className="text-[#2D2D2D] group-hover:text-white" />
                 </div>
@@ -59,17 +61,17 @@ const AboutSection = () => {
 
         {/* BANNER: Petrol Blue Background */}
         <div className="reveal-item mt-12 bg-[#083344] rounded-[40px] p-8 lg:p-16 flex flex-col lg:flex-row items-center justify-between gap-10">
-          <div className="flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
+          <div className="flex flex-col md:flex-row items-center gap-8 text-center md:text-start">
             <div className="w-20 h-20 bg-[#00674F] rounded-full flex items-center justify-center">
                 <CheckCircle2 className="text-white" size={36} />
             </div>
             <div>
-              <h4 className="text-white text-3xl font-black uppercase tracking-tighter">Unité de Valorisation Intégrée</h4>
-              <p className="text-blue-100/60 font-medium text-lg">Traçabilité totale garantie.</p>
+              <h4 className="text-white text-3xl font-black uppercase tracking-tighter">{t("Unité de Valorisation Intégrée")}</h4>
+              <p className="text-blue-100/60 font-medium text-lg">{t("Traçabilité totale garantie.")}</p>
             </div>
           </div>
-          <Link href="/#contact" className="group bg-white text-[#083344] px-12 py-5 rounded-full font-black uppercase tracking-widest hover:bg-[#00674F] hover:text-white transition-all flex items-center gap-4">
-            Demander un Audit <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+          <Link href={l("/#contact")} className="group bg-white text-[#083344] px-12 py-5 rounded-full font-black uppercase tracking-widest hover:bg-[#00674F] hover:text-white transition-all flex items-center gap-4">
+            {t("Demander un Audit")}{' '}<ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
       </div>

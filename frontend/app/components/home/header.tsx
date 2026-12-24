@@ -1,32 +1,34 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Phone, Menu, X, ChevronDown, Beaker, Globe, Truck } from 'lucide-react';
+import { useLang } from '../../i18n';
+import { Phone, Menu, X, ChevronDown, Beaker, Globe, Truck, FileText } from 'lucide-react';
 import Link from 'next/link';
 import { useSelector } from 'react-redux';
 import type { RootState } from '../../../redux/store';
 
 const Header = () => {
+  const { t, l, isAr, otherLang } = useLang();
   const [activeItem, setActiveItem] = useState('Accueil');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   const pillars = [
-    { name: 'BissaLab', href: '/bissalab', icon: <Beaker size={18} /> },
-    { name: 'BissaLink', href: '/bissatrack', icon: <Globe size={18} /> },
-    { name: 'BissaCycle', href: '/bissacycle', icon: <Truck size={18} /> },
+    { name: 'BissaLab', href: l("/bissalab"), icon: <Beaker size={18} /> },
+    { name: 'BissaLink', href: l("/bissatrack"), icon: <Globe size={18} /> },
+    { name: 'BissaCycle', href: l("/bissacycle"), icon: <Truck size={18} /> },
+    ...(isAr ? [{ name: 'رخصة الاستغلال', href: '/ar/rukhsat-istighlal', icon: <FileText size={18} /> }] : []),
   ];
 
   const isLoggedIn = useSelector((state: RootState) => state.auth.isLoggedIn);
 
   const navItems = [
-    { name: 'Accueil', href: '/' },
-    { name: 'À propos', href: '/#about' },
-    { name: 'Solutions', href: '/solutions' },
-    { name: 'Secteurs', href: '/#secteurs' },
-    { name: 'Offres', href: '/#produits' },
-    { name: 'العربية', href: '/ar' },
-    ...(isLoggedIn ? [{ name: 'Dashboard', href: '/dashboard' }] : []),
+    { name: 'Accueil', href: l("/") },
+    { name: 'À propos', href: l("/#about") },
+    { name: 'Solutions', href: l("/solutions") },
+    { name: 'Secteurs', href: l("/#secteurs") },
+    { name: 'Offres', href: l("/#produits") },
+    ...(isLoggedIn ? [{ name: 'Dashboard', href: l("/dashboard") }] : []),
   ];
 
   return (
@@ -36,7 +38,7 @@ const Header = () => {
       >
         <div className="flex items-center gap-12">
           {/* Logo */}
-          <Link href="/" className="flex items-center">
+          <Link href={l("/")} className="flex items-center">
             <img
               src="/logo.png"
               alt="Bissa logo"
@@ -47,12 +49,12 @@ const Header = () => {
           {/* DESKTOP NAVIGATION - High contrast #2D2D2D */}
           <nav className="hidden lg:flex items-center gap-10">
             <Link 
-              href="/" 
+              href={l("/")} 
               onClick={() => setActiveItem('Accueil')} 
               className={`text-[13px] font-bold uppercase tracking-wider transition-colors relative py-2 
               ${activeItem === 'Accueil' ? 'text-[#2D2D2D]' : 'text-gray-500 hover:text-[#00674F]'}`}
             >
-              Accueil
+              {t("Accueil")}
               {/* Active Indicator: Emerald Green */}
               {activeItem === 'Accueil' && <span className="absolute -bottom-1 left-0 w-full h-1 bg-[#00674F] rounded-full" />}
             </Link>
@@ -63,12 +65,12 @@ const Header = () => {
               onMouseLeave={() => setIsDropdownOpen(false)}
             >
               <button className="flex items-center gap-1 text-[13px] font-bold uppercase tracking-wider text-gray-500 group-hover:text-[#2D2D2D] transition-all">
-                À Propos <ChevronDown size={14} className={`transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`} />
+                {t("À Propos")}{' '}<ChevronDown size={14} className={`transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`} />
               </button> 
 
-              <div className={`absolute top-full -left-4 w-64 bg-white shadow-2xl rounded-2xl border border-gray-100 p-2 transition-all duration-200 origin-top ${isDropdownOpen ? 'opacity-100 scale-100 visible' : 'opacity-0 scale-95 invisible'}`}>
-                  <p className="px-4 py-2 text-[10px] font-black text-gray-400 uppercase tracking-[0.15em]">Expertises</p>
-                  <Link href="/#about" className="px-4 py-2 text-[10px] font-black text-[#2E6F40] uppercase tracking-[0.2em] mb-2 hover:underline">Présentation Générale</Link>
+              <div className={`absolute top-full -start-4 w-64 bg-white shadow-2xl rounded-2xl border border-gray-100 p-2 transition-all duration-200 origin-top ${isDropdownOpen ? 'opacity-100 scale-100 visible' : 'opacity-0 scale-95 invisible'}`}>
+                  <p className="px-4 py-2 text-[10px] font-black text-gray-400 uppercase tracking-[0.15em]">{t("Expertises")}</p>
+                  <Link href={l("/#about")} className="px-4 py-2 text-[10px] font-black text-[#2E6F40] uppercase tracking-[0.2em] mb-2 hover:underline">{t("Présentation Générale")}</Link>
 
                   {pillars.map((pillar) => (
                     <Link 
@@ -94,7 +96,7 @@ const Header = () => {
                 className={`text-[13px] font-bold uppercase tracking-wider transition-all relative py-2 
                   ${activeItem === item.name ? 'text-[#2D2D2D]' : 'text-gray-500 hover:text-[#00674F]'}`}
               >
-                {item.name}
+                {t(item.name)}
                 {/* Active Indicator: Emerald Green */}
                 {activeItem === item.name && <span className="absolute -bottom-1 left-0 w-full h-1 bg-[#00674F] rounded-full" />}
               </Link>
@@ -104,22 +106,31 @@ const Header = () => {
 
         {/* CTA & MOBILE TOGGLE */}
         <div className="flex items-center gap-4">
-          <div className="hidden sm:flex items-center gap-4 bg-[#F4F4F1] px-5 py-2.5 rounded-full border border-gray-100 hover:border-[#00674F] transition-all group cursor-pointer">
+          <div className="hidden sm:flex lg:hidden xl:flex items-center gap-4 bg-[#F4F4F1] px-5 py-2.5 rounded-full border border-gray-100 hover:border-[#00674F] transition-all group cursor-pointer">
             <Phone size={14} className="text-[#083344]" />
-            <span className="text-[13px] font-bold text-[#2D2D2D]">+213 697 228 406</span>
+            <span dir="ltr" className="text-[13px] font-bold text-[#2D2D2D]">+213 697 228 406</span>
           </div>
 
           {/* Button: Login / Dashboard CTA */}
           {isLoggedIn ? (
-            <Link href="/dashboard" className="hidden md:block bg-[#083344] hover:bg-[#00674F] text-white transition-all px-8 py-2.5 rounded-full text-[13px] font-black uppercase tracking-tight">
-              Dashboard
+            <Link href={l("/dashboard")} className="hidden md:block bg-[#083344] hover:bg-[#00674F] text-white transition-all px-8 py-2.5 rounded-full text-[13px] font-black uppercase tracking-tight">
+              {t("Dashboard")}
             </Link>
           ) : (
-            <Link href="/login" className="hidden md:block bg-[#083344] hover:bg-[#00674F] text-white transition-all px-8 py-2.5 rounded-full text-[13px] font-black uppercase tracking-tight">
-              Se connecter
+            <Link href={l("/login")} className="hidden md:block bg-[#083344] hover:bg-[#00674F] text-white transition-all px-8 py-2.5 rounded-full text-[13px] font-black uppercase tracking-tight">
+              {t("Se connecter")}
             </Link>
           )}
           
+          {/* Changement de langue */}
+          <Link
+            href={otherLang}
+            lang={isAr ? 'fr' : 'ar'}
+            className="whitespace-nowrap rounded-full border border-gray-200 px-4 py-2 text-[13px] font-bold text-[#2D2D2D] hover:border-[#00674F] hover:text-[#00674F] transition-colors"
+          >
+            {isAr ? 'Français' : 'العربية'}
+          </Link>
+
           <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="lg:hidden text-[#2D2D2D] p-2 hover:text-[#00674F] transition-colors">
             {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
           </button>
@@ -131,7 +142,7 @@ const Header = () => {
         <div className="absolute inset-0 bg-[#083344]/40 backdrop-blur-sm" onClick={() => setIsMenuOpen(false)} />
         <nav className="absolute right-0 top-0 h-full w-[300px] bg-white p-10 flex flex-col shadow-2xl">
           <div className="flex justify-between items-center mb-12">
-            <Link href="/" onClick={() => setIsMenuOpen(false)} className="flex items-center">
+            <Link href={l("/")} onClick={() => setIsMenuOpen(false)} className="flex items-center">
               <img
                 src="/logo.png"
                 alt="Bissa logo"
@@ -149,30 +160,30 @@ const Header = () => {
                 onClick={() => setIsMenuOpen(false)} 
                 className="text-lg font-bold text-[#2D2D2D] border-b border-gray-100 pb-2 hover:text-[#00674F]"
               >
-                {item.name}
+                {t(item.name)}
               </Link>
             ))}
             {isLoggedIn ? (
               <Link 
-                href="/dashboard" 
+                href={l("/dashboard")} 
                 onClick={() => setIsMenuOpen(false)}
                 className="text-lg font-bold text-[#2D2D2D] border-b border-gray-100 pb-2 hover:text-[#00674F]"
               >
-                Tableau de bord
+                {t("Tableau de bord")}
               </Link>
             ) : (
               <Link 
-                href="/login" 
+                href={l("/login")} 
                 onClick={() => setIsMenuOpen(false)}
                 className="text-lg font-bold text-[#2D2D2D] border-b border-gray-100 pb-2 hover:text-[#00674F]"
               >
-                Se connecter
+                {t("Se connecter")}
               </Link>
             )}
             {/* Mobile CTA: Petrol Blue */}
             <div className="mt-4 p-6 bg-[#083344] rounded-[24px] text-white">
-                <p className="font-black uppercase text-xs mb-2 text-white/60">Prêt à recycler ?</p>
-                <Link href="/#contact" className="text-sm font-bold underline decoration-[#00674F] decoration-2 underline-offset-4">Contactez-nous</Link>
+                <p className="font-black uppercase text-xs mb-2 text-white/60">{t("Prêt à recycler ?")}</p>
+                <Link href={l("/#contact")} className="text-sm font-bold underline decoration-[#00674F] decoration-2 underline-offset-4">{t("Contactez-nous")}</Link>
             </div>
           </div>
         </nav>

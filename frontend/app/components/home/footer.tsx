@@ -1,10 +1,12 @@
 "use client";
 
 import React from 'react';
+import { useLang } from '../../i18n';
 import Link from 'next/link';
 import { Phone, Mail, MapPin, Facebook, Linkedin, Instagram, ArrowRight } from 'lucide-react';
 
 const Footer = () => {
+  const { t, l, isAr } = useLang();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -19,9 +21,9 @@ const Footer = () => {
               <Phone size={20} />
             </div>
             <div>
-              <p className="text-[10px] font-black uppercase text-gray-400 tracking-widest">Appelez-nous</p>
-              <p className="text-sm font-black text-[#2D2D2D]">+213 697 228 406</p>
-              <p className="text-sm font-black text-[#2D2D2D]">+213 540 066 989</p>
+              <p className="text-[10px] font-black uppercase text-gray-400 tracking-widest">{t("Appelez-nous")}</p>
+              <p className="text-sm font-black text-[#2D2D2D]"><bdi dir="ltr">+213 697 228 406</bdi></p>
+              <p className="text-sm font-black text-[#2D2D2D]"><bdi dir="ltr">+213 540 066 989</bdi></p>
             </div>
           </div>
 
@@ -31,7 +33,7 @@ const Footer = () => {
               <Mail size={20} />
             </div>
             <div>
-              <p className="text-[10px] font-black uppercase text-gray-400 tracking-widest">Email pro</p>
+              <p className="text-[10px] font-black uppercase text-gray-400 tracking-widest">{t("Email pro")}</p>
               <p className="text-sm font-black text-[#2D2D2D]">BissaEnvironnement@gmail.com</p>
             </div>
           </div>
@@ -42,8 +44,8 @@ const Footer = () => {
               <MapPin size={20} />
             </div>
             <div>
-              <p className="text-[10px] font-black uppercase text-gray-400 tracking-widest">Localisation</p>
-              <p className="text-sm font-black text-[#2D2D2D]">Chettia, Zone B1, Chlef</p>
+              <p className="text-[10px] font-black uppercase text-gray-400 tracking-widest">{t("Localisation")}</p>
+              <p className="text-sm font-black text-[#2D2D2D]">{t("Chettia, Zone B1, Chlef")}</p>
             </div>
           </div>
         </div>
@@ -54,10 +56,10 @@ const Footer = () => {
           {/* Brand Column */}
           <div className="lg:col-span-5">
             <div className="text-3xl font-black tracking-tighter uppercase text-[#2D2D2D] mb-6">
-              Bissa<span className="text-[#00674F]">.</span> {/* Emerald Dot */}
+              <bdi dir="ltr">Bissa<span className="text-[#00674F]">.</span></bdi> {/* Emerald Dot */}
             </div>
             <p className="text-gray-500 text-lg font-medium leading-relaxed mb-8 max-w-sm">
-              Collecte, recyclage et études environnementales en Algérie.
+              {t("Collecte, recyclage et études environnementales en Algérie.")}
             </p>
             <div className="flex gap-3">
               {[
@@ -75,33 +77,34 @@ const Footer = () => {
           {/* Navigation Grid */}
           <div className="lg:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-8">
             <div>
-              <h4 className="font-black uppercase text-[11px] tracking-[0.2em] mb-8 text-[#2D2D2D]">Navigation</h4>
+              <h4 className="font-black uppercase text-[11px] tracking-[0.2em] mb-8 text-[#2D2D2D]">{t("Navigation")}</h4>
               <ul className="space-y-4 text-sm font-bold text-gray-500">
-                <li><Link href="/" className="hover:text-[#00674F] transition-colors">Accueil</Link></li>
-                <li><Link href="/#about" className="hover:text-[#00674F] transition-colors">À Propos</Link></li>
-                <li><Link href="/solutions" className="hover:text-[#00674F] transition-colors">Solutions</Link></li>
-                <li><Link href="/bissatrack" className="hover:text-[#00674F] transition-colors">BissaLink</Link></li>
+                <li><Link href={l("/")} className="hover:text-[#00674F] transition-colors">{t("Accueil")}</Link></li>
+                <li><Link href={l("/#about")} className="hover:text-[#00674F] transition-colors">{t("À Propos")}</Link></li>
+                <li><Link href={l("/solutions")} className="hover:text-[#00674F] transition-colors">{t("Solutions")}</Link></li>
+                <li><Link href={l("/bissatrack")} className="hover:text-[#00674F] transition-colors">BissaLink</Link></li>
               </ul>
             </div>
             <div>
-              <h4 className="font-black uppercase text-[11px] tracking-[0.2em] mb-8 text-[#2D2D2D]">Entreprise</h4>
+              <h4 className="font-black uppercase text-[11px] tracking-[0.2em] mb-8 text-[#2D2D2D]">{t("Entreprise")}</h4>
               <ul className="space-y-4 text-sm font-bold text-gray-500">
-                <li><Link href="/#contact" className="hover:text-[#00674F] transition-colors">Contact</Link></li>
-                <li><a href="https://www.facebook.com/p/Bissa-Environnement-61585942101961/" className="hover:text-[#00674F] transition-colors">Actualités</a></li>
+                <li><Link href={l("/#contact")} className="hover:text-[#00674F] transition-colors">{t("Contact")}</Link></li>
+                <li><a href="https://www.facebook.com/p/Bissa-Environnement-61585942101961/" className="hover:text-[#00674F] transition-colors">{t("Actualités")}</a></li>
+                {isAr && <li><Link href="/ar/rukhsat-istighlal" className="hover:text-[#00674F] transition-colors">رخصة الاستغلال</Link></li>}
               </ul>
             </div>
             <div className="col-span-2 md:col-span-1">
                {/* NEWSLETTER: Using Petrol Blue Background */}
                <div className="bg-[#083344] p-8 rounded-[32px] text-white">
-                  <p className="text-[10px] font-black uppercase tracking-widest mb-4">Newsletter</p>
+                  <p className="text-[10px] font-black uppercase tracking-widest mb-4">{t("Newsletter")}</p>
                   <div className="relative">
                     <input 
                       type="email" 
-                      placeholder="Email" 
+                      placeholder={t("Email")} 
                       className="w-full bg-white/10 border-none rounded-full px-5 py-3 text-sm focus:ring-2 ring-[#00674F] outline-none"
                     />
                     {/* BUTTON: Emerald Green */}
-                    <button className="absolute right-1 top-1 bottom-1 bg-[#00674F] rounded-full px-3 text-white transition-transform hover:scale-105">
+                    <button className="absolute end-1 top-1 bottom-1 bg-[#00674F] rounded-full px-3 text-white transition-transform hover:scale-105">
                       <ArrowRight size={16} />
                     </button>
                   </div>
@@ -112,8 +115,8 @@ const Footer = () => {
 
         {/* BOTTOM BAR */}
         <div className="py-10 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] uppercase font-black tracking-[0.2em] text-gray-400">
-          <p>© {currentYear} Bissa Environnement. Solutions Circulaires.</p>
-          <p className="text-center md:text-right normal-case tracking-normal">RC 02/01-4573939 A18 · NIF 191020201130147</p>
+          <p>© {currentYear}{' '}{t("Bissa Environnement. Solutions Circulaires.")}</p>
+          <p className="text-center md:text-end normal-case tracking-normal">{t("RC")} <bdi dir="ltr">02/01-4573939 A18</bdi> · {t("NIF")} <bdi dir="ltr">191020201130147</bdi></p>
         </div>
       </div>
     </footer>
