@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import { useLang } from '../i18n';
 import { 
   ShieldCheck, 
@@ -18,7 +19,7 @@ import Header from '../components/home/header';
 import Footer from '../components/home/footer';
 
 const BissaLabPage = () => {
-  const { t } = useLang();
+  const { t, l } = useLang();
   return (
     <div className="bg-white min-h-screen font-sans selection:bg-[#083344] selection:text-white">
       <Header/>
@@ -42,9 +43,16 @@ const BissaLabPage = () => {
                 <p className="text-gray-500 max-w-xl text-xl font-medium leading-relaxed border-s-4 border-[#083344] ps-6">
                   {t("Maîtrise des risques et optimisation des performances environnementales. Nous transformons vos contraintes réglementaires en leviers de rentabilité.")}
                 </p>
-                <div className="mt-8 inline-flex items-center gap-3 rounded-full border-2 border-[#083344] px-5 py-3">
-                  <ClipboardCheck className="text-[#083344]" size={20} />
-                  <span className="text-sm font-black uppercase tracking-wider text-[#083344]">{t("Bureau d'études agréé en environnement")}</span>
+                <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <div className="inline-flex items-center gap-3 rounded-full border-2 border-[#083344] px-5 py-3">
+                    <ClipboardCheck className="text-[#083344]" size={20} />
+                    <span className="text-sm font-black uppercase tracking-wider text-[#083344]">{t("Bureau d'études agréé en environnement")}</span>
+                  </div>
+                  <Link href={l("/autorisation-exploitation")} className="inline-flex items-center gap-3 rounded-full border-2 border-[#083344] bg-[#083344] px-6 py-3 text-sm font-black uppercase tracking-wider text-white hover:opacity-90 transition-opacity">
+                    <FileText size={20} />
+                    {t("Autorisation d'exploitation")}
+                    <ArrowRight size={18} />
+                  </Link>
                 </div>
             </div>
             <div className="hidden lg:flex justify-end pb-4">
