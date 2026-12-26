@@ -15,16 +15,11 @@ const content = {
     studiesTitle: "Nos études environnementales", stepsTitle: "Comment nous vous accompagnons", faqTitle: "Questions fréquentes",
     cycleTitle: "Collecte et recyclage", cycleText: "BissaCycle : récupération du plastique, du carton et du papier dans notre atelier de Chettia.",
     linkTitle: "Suivi numérique des déchets", linkText: "BissaLink : un outil pour suivre les déchets de l'entreprise et préparer les rapports environnementaux.",
-    figures: [
-      { v: "+30 t", l: "de déchets valorisés chaque mois" },
-      { v: "6", l: "catégories de déchets traitées" },
-      { v: "8 ans", l: "d'expérience sur le terrain" },
-    ],
     studies: [
       { t: "Étude d'impact sur l'environnement", fr: "EIE", d: "Évaluer les effets du projet sur l'environnement et proposer des mesures pour les réduire." },
       { t: "Notice d'impact sur l'environnement", fr: "NIE", d: "Une étude simplifiée pour les projets dont l'impact est plus faible." },
       { t: "Étude de danger", fr: "EDD", d: "Identifier les risques industriels et les mesures de prévention et de protection." },
-      { t: "Plan interne d'intervention", fr: "PII", d: "Organiser l'intervention et les secours dans l'établissement en cas d'accident." },
+      { t: "Plan interne d'intervention et plan de sûreté interne", fr: "PII / PSI", d: "PII : organiser l'intervention et les secours en cas d'accident. PSI : protéger le site, les personnes et les biens contre les actes de malveillance." },
       { t: "Audit environnemental", fr: "Audit", d: "Faire le point sur la situation de l'établissement et les écarts à corriger." },
       { t: "Déclaration et rapports techniques", fr: "Déclaration", d: "Préparer les documents environnementaux des petites activités." },
     ],
@@ -49,16 +44,11 @@ const content = {
     studiesTitle: "دراساتنا البيئية", stepsTitle: "كيف نرافقكم؟", faqTitle: "أسئلة شائعة",
     cycleTitle: "جمع النفايات ورسكلتها", cycleText: "BissaCycle: استرجاع البلاستيك والكرتون والورق في ورشتنا بالشطية.",
     linkTitle: "تتبع النفايات رقميا", linkText: "BissaLink: أداة لمتابعة نفايات المؤسسة وإعداد التقارير البيئية.",
-    figures: [
-  { v: "+30 طن", l: "من النفايات المسترجعة شهريا" },
-  { v: "6", l: "أصناف من النفايات المعالجة" },
-  { v: "8 سنوات", l: "من الخبرة الميدانية" },
-],
     studies: [
   { t: "دراسة التأثير على البيئة", fr: "EIE", d: "تقييم آثار المشروع على البيئة واقتراح إجراءات الحد منها." },
   { t: "موجز التأثير على البيئة", fr: "NIE", d: "دراسة مبسطة للمشاريع ذات التأثير الأقل." },
   { t: "دراسة الخطر", fr: "EDD", d: "تحديد المخاطر الصناعية وتدابير الوقاية والحماية." },
-  { t: "المخطط الداخلي للتدخل", fr: "PII", d: "تنظيم التدخل والإسعاف داخل المؤسسة عند وقوع حادث." },
+  { t: "المخطط الداخلي للتدخل ومخطط الأمن الداخلي", fr: "PII / PSI", d: "الأول ينظم التدخل والإسعاف داخل المؤسسة عند وقوع حادث، والثاني يحمي الموقع والأشخاص والممتلكات من الأعمال العدائية." },
   { t: "المراجعة البيئية", fr: "Audit", d: "تشخيص وضعية المؤسسة وتحديد النقائص الواجب تصحيحها." },
   { t: "التصريح والتقارير التقنية", fr: "Déclaration", d: "إعداد الوثائق البيئية للأنشطة الصغيرة." },
 ],
@@ -115,17 +105,6 @@ export default function LicencePage({ lang }: { lang: "fr" | "ar" }) {
                 <span dir="ltr">0697 22 84 06</span>
               </a>
             </div>
-          </div>
-        </section>
-
-        <section className="border-b border-gray-100 px-6 py-12 lg:px-16">
-          <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-3">
-            {c.figures.map((f) => (
-              <div key={f.l}>
-                <p className="text-4xl font-black text-[#00674F]">{f.v}</p>
-                <p className="mt-2 text-gray-600">{f.l}</p>
-              </div>
-            ))}
           </div>
         </section>
 

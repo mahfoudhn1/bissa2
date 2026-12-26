@@ -84,7 +84,7 @@ const BissaLabPage = () => {
             {[
               { title: t("Étude d'Impact (EIE)"), desc: t("Évaluation rigoureuse des effets de vos projets sur l'écosystème pour garantir leur acceptabilité.") },
               { title: t("Étude de Danger (EDD)"), desc: t("Identification des risques technologiques et définition des barrières de sécurité industrielles.") },
-              { title: t("Plan d'Intervention (PII)"), desc: t("Protocoles de gestion de crise pour protéger vos collaborateurs et vos actifs en cas d'incident.") },
+              { title: t("Plans d'Intervention et de Sûreté (PII / PSI)"), desc: t("PII : organiser les secours en cas d'accident. PSI : protéger le site, les personnes et les biens contre la malveillance.") },
               { title: t("Audit Environnemental"), desc: t("Diagnostic exhaustif pour identifier les non-conformités et optimiser vos ressources.") }
             ].map((item, i) => (
               <div key={i} className="bg-white p-10 rounded-[40px] shadow-sm hover:shadow-xl transition-all duration-500 group border border-gray-100">
