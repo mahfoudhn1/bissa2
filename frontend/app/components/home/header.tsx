@@ -12,7 +12,7 @@ const Header = () => {
   const { t, l, isAr, otherLang } = useLang();
   const path = (usePathname() ?? '/').replace(/^\/ar(?=\/|$)/, '') || '/';
   const [clickedItem, setActiveItem] = useState('Accueil');
-  const activeItem = path === '/' ? clickedItem : path === '/secteurs' ? 'Secteurs' : path === '/solutions' ? 'Solutions' : '';
+  const activeItem = path === '/' ? clickedItem : path === '/secteurs' ? 'Secteurs' : path === '/solutions' ? 'Solutions' : path.startsWith('/actualites') ? 'Actualités' : '';
   const quoteLink = `https://wa.me/213697228406?text=${encodeURIComponent(t("Bonjour, je souhaite un devis pour la gestion des déchets de mon entreprise."))}`;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -32,6 +32,7 @@ const Header = () => {
     { name: 'Solutions', href: l("/solutions") },
     { name: 'Secteurs', href: l("/secteurs") },
     { name: 'Offres', href: l("/#produits") },
+    { name: 'Actualités', href: l("/actualites") },
     ...(isLoggedIn ? [{ name: 'Dashboard', href: l("/dashboard") }] : []),
   ];
 
@@ -51,7 +52,7 @@ const Header = () => {
           </Link>
           
           {/* DESKTOP NAVIGATION - High contrast #2D2D2D */}
-          <nav className="hidden lg:flex items-center gap-10">
+          <nav className="hidden xl:flex items-center gap-6 2xl:gap-10">
             <Link 
               href={l("/")} 
               onClick={() => setActiveItem('Accueil')} 
@@ -110,7 +111,7 @@ const Header = () => {
 
         {/* CTA & MOBILE TOGGLE */}
         <div className="flex items-center gap-4">
-          <div className="hidden sm:flex lg:hidden xl:flex items-center gap-4 bg-[#F4F4F1] px-5 py-2.5 rounded-full border border-gray-100 hover:border-[#00674F] transition-all group cursor-pointer">
+          <div className="hidden sm:max-xl:flex min-[1360px]:flex whitespace-nowrap items-center gap-4 bg-[#F4F4F1] px-5 py-2.5 rounded-full border border-gray-100 hover:border-[#00674F] transition-all group cursor-pointer">
             <Phone size={14} className="text-[#083344]" />
             <span dir="ltr" className="text-[13px] font-bold text-[#2D2D2D]">+213 697 228 406</span>
           </div>
@@ -135,14 +136,14 @@ const Header = () => {
             {isAr ? 'Français' : 'العربية'}
           </Link>
 
-          <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="lg:hidden text-[#2D2D2D] p-2 hover:text-[#00674F] transition-colors">
+          <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="xl:hidden text-[#2D2D2D] p-2 hover:text-[#00674F] transition-colors">
             {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
           </button>
         </div>
       </header>
 
       {/* MOBILE MENU */}
-      <div className={`fixed inset-0 z-[60] lg:hidden transition-transform duration-500 ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+      <div className={`fixed inset-0 z-[60] xl:hidden transition-transform duration-500 ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
         <div className="absolute inset-0 bg-[#083344]/40 backdrop-blur-sm" onClick={() => setIsMenuOpen(false)} />
         <nav className="absolute right-0 top-0 h-full w-[300px] bg-white p-10 flex flex-col shadow-2xl">
           <div className="flex justify-between items-center mb-12">

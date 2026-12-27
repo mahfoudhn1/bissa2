@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { Play, ArrowRight, CheckCircle2 } from 'lucide-react';
 
 const Hero = () => {
-  const { t, l } = useLang();
+  const { t, l, isAr } = useLang();
   return (
     <section className="relative min-h-screen overflow-hidden bg-white pt-10 pb-20 lg:pt-10 lg:pb-10 px-6 lg:px-16">
       <div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-[#2E6F40] rounded-full opacity-15 blur-3xl -z-10" />
@@ -22,14 +22,14 @@ const Hero = () => {
             <p className="text-[#2D2D2D] text-[11px] font-black uppercase tracking-widest">{t("Expert en Économie Circulaire")}</p>
           </div>
 
-          <h1 className="reveal-item text-6xl md:text-8xl font-black text-[#2D2D2D] leading-[0.95] tracking-tight">
-            {t("Analyser.")}{' '}<br />
-            <span className="text-[#00674F]">{t("Gérer.")}</span> <br />
-            {t("Valoriser.")}
+          <h1 className="reveal-item text-6xl md:text-8xl font-black text-[#2D2D2D] leading-[1.02] tracking-tight">
+            {t("Étudier.")}{' '}<br />
+            <span className="text-[#00674F]">{t("Recycler.")}</span>{' '}<br />
+            {t("Suivre.")}
           </h1>
 
           <p className="reveal-item text-lg text-gray-600 max-w-lg font-medium leading-relaxed">
-            {t("Bissa accompagne les entreprises dans la gestion de leurs déchets, avec des solutions sur mesure et un suivi clair des quantités collectées.")}
+            {t("Études environnementales, collecte et recyclage, suivi de vos déchets : une seule entreprise pour toutes vos questions environnementales.")}
           </p>
 
           <div className="reveal-item flex flex-wrap items-center gap-5">
@@ -46,20 +46,19 @@ const Hero = () => {
             </VideoButton>
           </div>
 
-          <div className="reveal-item pt-8 flex items-start gap-6 sm:gap-12 border-t border-gray-100">
-            <div>
-              <span className="text-4xl font-black text-[#2D2D2D] block">{t("+30 t")}</span>
-              <p className="text-[11px] font-bold text-gray-400 uppercase">{t("Valorisées par mois")}</p>
-            </div>
-            <div>
-              <span className="text-4xl font-black text-[#2D2D2D] block">6</span>
-              <p className="text-[11px] font-bold text-gray-400 uppercase">{t("Catégories de déchets")}</p>
-            </div>
-            <div>
-              <span className="text-4xl font-black text-[#2D2D2D] block whitespace-nowrap">{t("8 ans")}</span>
-              <p className="text-[11px] font-bold text-gray-400 uppercase">{t("D'expérience")}</p>
-            </div>
-          </div>
+          {/* Chiffres clés dans des boules vertes */}
+          <ul className="reveal-item flex gap-2 pt-4 sm:gap-6">
+            {[
+              { value: t("+30 t"), label: t("Valorisées par mois") },
+              { value: "+6", label: t("Catégories de déchets") },
+              { value: t("+8 ans"), label: t("D'expérience") },
+            ].map(({ value, label }) => (
+              <li key={label} className={`flex aspect-square flex-1 max-w-[6.6rem] flex-col items-center justify-center rounded-full p-1.5 text-center sm:w-36 sm:max-w-none sm:flex-none bg-[#00674F] text-white`}>
+                <span className={`whitespace-nowrap font-black leading-none ${isAr ? "text-lg sm:text-[1.7rem]" : "text-2xl sm:text-[2rem]"}`}>{value}</span>
+                <span className="mt-1.5 max-w-[5.2rem] text-xs font-bold leading-tight sm:max-w-[6.5rem] sm:text-sm">{label}</span>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="lg:col-span-5 relative">

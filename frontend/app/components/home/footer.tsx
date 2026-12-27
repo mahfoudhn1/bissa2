@@ -90,7 +90,7 @@ const Footer = () => {
               <h4 className="font-black uppercase text-[11px] tracking-[0.2em] mb-8 text-[#2D2D2D]">{t("Entreprise")}</h4>
               <ul className="space-y-4 text-sm font-bold text-gray-500">
                 <li><Link href={l("/#contact")} className="hover:text-[#00674F] transition-colors">{t("Contact")}</Link></li>
-                <li><a href="https://www.facebook.com/p/Bissa-Environnement-61585942101961/" className="hover:text-[#00674F] transition-colors">{t("Actualités")}</a></li>
+                <li><Link href={l("/actualites")} className="hover:text-[#00674F] transition-colors">{t("Actualités")}</Link></li>
                 <li><Link href={l("/autorisation-exploitation")} className="hover:text-[#00674F] transition-colors">{t("Autorisation d'exploitation")}</Link></li>
               </ul>
             </div>

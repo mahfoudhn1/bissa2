@@ -5,6 +5,7 @@ import HeroSection from "./components/home/hero";
 import VideoSection from "./components/home/videosec";
 import SolutionsSection from "./components/home/solution";
 import Footer from "./components/home/footer";
+import WhySection from "./components/home/why";
 import BissaProducts from "./components/home/products";
 
 export default function Home() {
@@ -25,6 +26,11 @@ export default function Home() {
         {/* Notez : id="about" et non id="#about" */}
         <section id="about" className="relative">
           <AboutSection />
+        </section>
+
+        {/* POURQUOI CHOISIR BISSA */}
+        <section id="pourquoi" className="relative">
+          <WhySection />
         </section>
 
         {/* SECTION 3: SOLUTIONS (BissaLab / BissaCycle) */}

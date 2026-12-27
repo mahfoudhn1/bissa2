@@ -1,5 +1,6 @@
 // Génère automatiquement https://www.bissa-env.com/sitemap.xml
 import type { MetadataRoute } from "next";
+import { articles } from "./articles";
 
 const BASE = "https://www.bissa-env.com";
 
@@ -20,6 +21,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/solutions`,  lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/secteurs`,   lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/ar/secteurs`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/actualites`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${BASE}/ar/actualites`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    ...articles.flatMap(({ slug, date }) => ["", "/ar"].map((p) => ({ url: `${BASE}${p}/actualites/${slug}`, lastModified: new Date(date), changeFrequency: "monthly" as const, priority: 0.8 }))),
     // Ajouter /contact quand la page existera (actuellement 404)
   ];
 }
