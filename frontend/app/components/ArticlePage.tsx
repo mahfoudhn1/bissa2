@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Header from "./home/header";
 import Footer from "./home/footer";
+import ShareButtons from "./ShareButtons";
 import type { Article } from "../articles";
 
 const ui = {
@@ -46,6 +47,7 @@ export default function ArticlePage({ article, lang }: { article: Article; lang:
             })}
           </div>
           <p className="mt-10 border-t border-gray-200 pt-5 text-base text-gray-600">{v.note}</p>
+          <ShareButtons url={`https://www.bissa-env.com${prefix}/actualites/${article.slug}`} title={v.title} lang={lang} />
           <div className="mt-12 rounded-3xl bg-[#083344] p-8 text-white md:p-10">
             <h2 className="text-3xl font-black">{c.ask}</h2>
             <p className="mt-3 text-lg text-white/80">{c.text}</p>
