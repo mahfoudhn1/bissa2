@@ -29,11 +29,22 @@ export default function ShareButtons({ url, title, lang }: { url: string; title:
     }
   };
 
+  const canUseMenu = () => typeof navigator.share === "function" && window.matchMedia("(pointer: coarse)").matches;
+
+  // Sur téléphone, l'application Facebook perd le lien de partage web : on passe par le menu de partage
+  const facebook = (e: React.MouseEvent) => {
+    if (!canUseMenu()) return;
+    e.preventDefault();
+    navigator.share({ url }).catch((err) => {
+      if (!(err instanceof DOMException && err.name === "AbortError")) setState("manual");
+    });
+  };
+
   // Instagram n'a pas de lien de partage : menu de partage du téléphone, sinon copie du lien
   const instagram = async () => {
-    if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
+    if (canUseMenu()) {
       try {
-        await navigator.share({ title, url });
+        await navigator.share({ url });
         return;
       } catch (e) {
         if (e instanceof DOMException && e.name === "AbortError") return;
@@ -53,7 +64,7 @@ export default function ShareButtons({ url, title, lang }: { url: string; title:
       <h2 className="text-xl font-black">{c.title}</h2>
       <div className="mt-4 flex flex-wrap gap-3">
         {links.map((l) => (
-          <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer" className={`rounded-full px-6 py-3 font-bold text-white transition-opacity hover:opacity-85 ${l.color}`}>{l.name}</a>
+          <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer" onClick={l.name === "Facebook" ? facebook : undefined} className={`rounded-full px-6 py-3 font-bold text-white transition-opacity hover:opacity-85 ${l.color}`}>{l.name}</a>
         ))}
         <button type="button" onClick={instagram} className="cursor-pointer rounded-full bg-[#C13584] px-6 py-3 font-bold text-white transition-opacity hover:opacity-85">Instagram</button>
         <button type="button" onClick={copy} className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-gray-400 px-6 py-3 font-bold hover:border-[#00674F] hover:text-[#00674F]">
