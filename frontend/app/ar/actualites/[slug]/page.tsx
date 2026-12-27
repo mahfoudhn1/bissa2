@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: `/ar/actualites/${slug}`, languages: { fr: `/actualites/${slug}`, ar: `/ar/actualites/${slug}` } },
-    openGraph: { type: "article", locale: "ar_DZ", url: `https://www.bissa-env.com/ar/actualites/${slug}`, siteName: "Bissa Environnement", title, description, images: [a.cover] },
+    openGraph: { type: "article", locale: "ar_DZ", url: `https://www.bissa-env.com/ar/actualites/${slug}`, siteName: "Bissa Environnement", title, description, images: [{ url: a.cover, width: 980, height: 581, alt: a.ar.coverAlt, type: "image/jpeg" }] },
   };
 }
 

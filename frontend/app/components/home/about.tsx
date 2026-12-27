@@ -10,7 +10,7 @@ const AboutSection = () => {
   const pillars = [
     { id: '01', title: 'BissaLab', subtitle: t("Expertise Homologuée"), desc: t("Bureau d’études agréé par le Ministère de l’Environnement."), icon: <Beaker size={28} />, href: l("/bissalab"), color: "bg-[#F4F4F1]" },
     { id: '02', title: 'BissaLink', subtitle: t("Traçabilité Digitale"), desc: t("Un outil pour suivre vos déchets et préparer vos rapports."), icon: <Globe size={28} />, href: l("/bissatrack"), color: "bg-[#2E6F40]" },
-    { id: '03', title: 'BissaCycle', subtitle: t("Logistique & Valorisation"), desc: t("Collecte par notre camion et nos collecteurs conventionnés, recyclage à Chettia."), icon: <Truck size={28} />, href: l("/bissacycle"), color: "bg-[#F4F4F1]" },
+    { id: '03', title: 'BissaCycle', subtitle: t("Collecte & Valorisation"), desc: t("Collecte organisée et recyclage documenté."), icon: <Truck size={28} />, href: l("/bissacycle"), color: "bg-[#F4F4F1]" },
   ];
 
   return (
