@@ -3,13 +3,14 @@
 import React from 'react';
 import { useLang } from '../../i18n';
 import VideoButton from '../VideoButton';
+import TexteTape from './TexteTape';
 import Link from 'next/link';
 import { Play, ArrowRight, CheckCircle2 } from 'lucide-react';
 
 const Hero = () => {
   const { t, l, isAr } = useLang();
   return (
-    <section className="relative min-h-screen overflow-hidden bg-white pt-10 pb-20 lg:pt-10 lg:pb-10 px-6 lg:px-16">
+    <section className="relative min-h-screen overflow-hidden bg-white pt-24 pb-20 lg:pt-28 lg:pb-10 px-6 lg:px-16">
       <div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-[#2E6F40] rounded-full opacity-15 blur-3xl -z-10" />
       
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
@@ -19,17 +20,24 @@ const Hero = () => {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00674F] opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00674F]"></span>
             </span>
-            <p className="text-[#2D2D2D] text-[11px] font-black uppercase tracking-widest">{t("Expert en Économie Circulaire")}</p>
+            <p className="text-[#2D2D2D] text-[11px] font-black uppercase tracking-widest">{t("Bureau d'études agréé et atelier de recyclage")}</p>
           </div>
 
-          <h1 className="reveal-item text-6xl md:text-8xl font-black text-[#2D2D2D] leading-[1.02] tracking-tight">
-            {t("Étudier.")}{' '}<br />
-            <span className="text-[#00674F]">{t("Recycler.")}</span>{' '}<br />
-            {t("Suivre.")}
+          {/* Titre : début fixe, fin tapée comme à la machine (TexteTape) */}
+          <h1 className="reveal-item text-[7.4vw] sm:text-5xl lg:text-[2.6rem] xl:text-[3.3rem] font-black text-[#2D2D2D] leading-[1.2] tracking-tight">
+            <span className="sr-only">{t("Votre solution pour les études réglementaires, le tri, la collecte, le recyclage et la traçabilité des déchets")}</span>
+            <span aria-hidden="true">
+              <span className="block">{t("Votre solution pour")}</span>
+              <span className="block text-[#00674F]">
+                <TexteTape mots={isAr
+                  ? ["الدراسات البيئية", "الفرز والجمع الانتقائي", "إعادة التدوير", "المتابعة والتوثيق"]
+                  : ["Études réglementaires", "Tri", "Collecte", "Recyclage", "Traçabilité"]} />
+              </span>
+            </span>
           </h1>
 
           <p className="reveal-item text-lg text-gray-600 max-w-lg font-medium leading-relaxed">
-            {t("Études environnementales, collecte et recyclage, suivi de vos déchets : une seule entreprise pour toutes vos questions environnementales.")}
+            {t("Nous accompagnons les entreprises et les administrations dans la gestion de leurs déchets, du diagnostic au certificat.")}
           </p>
 
           <div className="reveal-item flex flex-wrap items-center gap-5">
@@ -49,7 +57,7 @@ const Hero = () => {
           {/* Chiffres clés dans des boules vertes */}
           <ul className="reveal-item flex gap-2 pt-4 sm:gap-6">
             {[
-              { value: t("+30 t"), label: t("Valorisées par mois") },
+              { value: t("+25 t"), label: t("Valorisées par mois") },
               { value: "+6", label: t("Catégories de déchets") },
               { value: t("+8 ans"), label: t("D'expérience") },
             ].map(({ value, label }) => (

@@ -19,7 +19,7 @@ const WhySection = () => {
       <div className="max-w-7xl mx-auto grid lg:grid-cols-[1fr_1.5fr] gap-12 lg:gap-20">
         <div className="reveal-item">
           <h2 className="text-5xl md:text-6xl font-black leading-[0.95] text-[#2D2D2D] tracking-tighter">{t("Pourquoi choisir Bissa")}</h2>
-          <p className="mt-6 max-w-sm text-lg font-medium leading-relaxed text-gray-600">{t("Beaucoup d'entreprises conseillent, d'autres collectent. Nous faisons les deux, avec notre propre atelier de recyclage à Chettia.")}</p>
+          <p className="mt-6 max-w-sm text-lg font-medium leading-relaxed text-gray-600">{t("Beaucoup d'entreprises conseillent, d'autres collectent. Nous faisons les deux.")}</p>
         </div>
         <ul className="reveal-item divide-y divide-gray-300 border-y border-gray-300">
           {reasons.map(({ icon: Icon, title, desc }) => (

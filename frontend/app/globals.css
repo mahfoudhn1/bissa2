@@ -33,3 +33,8 @@ body {
 .site-ar h1, .site-ar h2, .site-ar h3 { line-height: 1.35 !important; }
 .site-ar .lucide-arrow-right { transform: scaleX(-1); }
 @media (max-width: 640px) { .site-ar #home .text-4xl { font-size: 1.75rem; white-space: nowrap; } }
+
+/* Titre de l'accueil : curseur de l'effet machine à écrire */
+.curseur { display: inline-block; width: 0.08em; margin-inline-start: 0.08em; overflow: hidden; background: currentColor; line-height: 1; animation: curseur 1s step-end infinite; }
+@keyframes curseur { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .curseur { display: none; } }
