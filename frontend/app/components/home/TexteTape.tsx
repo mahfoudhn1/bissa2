@@ -3,14 +3,17 @@
 import { useEffect, useState } from 'react';
 
 // Effet machine à écrire : chaque mot est tapé, reste affiché, puis s'efface.
-const TexteTape = ({ mots }: { mots: string[] }) => {
+// onMot prévient l'accueil du mot en cours, pour changer la photo.
+const TexteTape = ({ mots, onMot }: { mots: string[]; onMot?: (index: number) => void }) => {
   const [etat, setEtat] = useState({ mot: 0, n: mots[0].length, efface: true });
   const mot = mots[etat.mot];
+
+  useEffect(() => { onMot?.(etat.mot); }, [etat.mot, onMot]);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const plein = etat.efface && etat.n === mot.length;
-    const attente = plein ? 2000 : etat.efface ? 40 : 90;
+    const attente = plein ? 3000 : etat.efface ? 40 : 90;
     const id = setTimeout(() => {
       setEtat((e) => {
         if (!e.efface) return { ...e, n: e.n + 1, efface: e.n + 1 >= mot.length };
