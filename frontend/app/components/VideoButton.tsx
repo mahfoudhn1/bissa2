@@ -9,10 +9,13 @@ type Props = {
   className?: string;
   label: string;
   closeLabel?: string;
+  src?: string;
+  // vidéo en largeur (16/9) au lieu du format téléphone
+  large?: boolean;
 };
 
-// Bouton qui lit la vidéo BissaLab dans une fenêtre par-dessus la page
-export default function VideoButton({ children, className, label, closeLabel }: Props) {
+// Bouton qui lit une vidéo (celle de BissaLab par défaut) dans une fenêtre par-dessus la page
+export default function VideoButton({ children, className, label, closeLabel, src = "/bissalab-video.mp4", large = false }: Props) {
   const { t } = useLang();
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
@@ -40,12 +43,12 @@ export default function VideoButton({ children, className, label, closeLabel }: 
         {open && (
           <div className="relative">
             <video
-              src="/bissalab-video.mp4"
+              src={src}
               controls
               autoPlay
               playsInline
-              className="block aspect-[9/16] rounded-3xl bg-black"
-              style={{ height: "min(82dvh, 160vw)" }}
+              className={`block rounded-3xl bg-black ${large ? "aspect-video" : "aspect-[9/16]"}`}
+              style={large ? { width: "min(94vw, 146dvh)" } : { height: "min(82dvh, 160vw)" }}
             />
             <button
               type="button"

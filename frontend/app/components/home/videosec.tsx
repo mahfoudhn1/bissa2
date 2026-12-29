@@ -3,10 +3,12 @@
 import React from 'react';
 import { useLang } from '../../i18n';
 import VideoButton from '../VideoButton';
-import { Play, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Play, ShieldCheck } from 'lucide-react';
 
 const VideoSection: React.FC = () => {
-  const { t } = useLang();
+  const { t, isAr } = useLang();
+  // Dessin animé : une version par langue, dans public/videos
+  const video = `/videos/economie-circulaire-${isAr ? 'ar' : 'fr'}`;
   return (
     <section className="pt-40 pb-24 bg-[#083344] relative overflow-hidden">
       {/* Background Decorative Elements */}
@@ -33,26 +35,19 @@ const VideoSection: React.FC = () => {
             <p className="text-blue-100/60 font-medium leading-relaxed max-w-sm">
               {t("Découvrez comment nos solutions BissaLab et BissaCycle transforment la gestion des déchets industriels en un cycle de valeur continue.")}
             </p>
-
-            <button className="flex items-center gap-4 text-white font-black uppercase text-[11px] tracking-widest group">
-              {t("Voir notre étude de cas")} 
-              <div className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-[#00674F] group-hover:border-[#00674F] transition-all">
-                <ArrowRight size={14} />
-              </div>
-            </button>
           </div>
 
           {/* Video Player Frame */}
           <div className="reveal-item lg:col-span-7">
-            <VideoButton label={t("Lire la vidéo de BissaLab")} className="block w-full relative group cursor-pointer">
+            <VideoButton src={`${video}.mp4`} large label={t("Lire la vidéo sur l'économie circulaire")} className="block w-full relative group cursor-pointer">
               {/* Decorative Frame Elements */}
               <div className="relative -inset-4 border border-white/5 rounded-[40px] pointer-events-none" />
               
               <div className="relative aspect-video rounded-[32px] overflow-hidden shadow-2xl border border-white/10 bg-[#2D2D2D]">
                 <img 
-                  src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?w=1400&h=800&fit=crop" 
-                  alt={t("Bissa Environnement Concept")} 
-                  className="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-700 group-hover:scale-105"
+                  src={`${video}.webp`} 
+                  alt={t("Dessin animé : Bissa, la feuille de chêne, explique le recyclage")} 
+                  className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition duration-700 group-hover:scale-105"
                 />
                 
                 {/* Play Overlay */}

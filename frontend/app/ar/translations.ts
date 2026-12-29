@@ -292,6 +292,8 @@ export const AR: Record<string, string> = {
   "Camion chargé de sacs de film plastique": "شاحنة محملة بأكياس من الأغشية البلاستيكية",
   "Plastique broyé multicolore dans l'atelier BissaCycle": "بلاستيك مطحون متعدد الألوان في ورشة BissaCycle",
   "Tableau de bord BissaLink, avec des chiffres d'exemple": "لوحة متابعة BissaLink بأرقام توضيحية",
+  "Lire la vidéo sur l'économie circulaire": "تشغيل فيديو الاقتصاد الدائري",
+  "Dessin animé : Bissa, la feuille de chêne, explique le recyclage": "رسوم متحركة: بيسا، ورقة البلوط، تشرح إعادة التدوير",
   "Votre solution pour": "حلول متكاملة في",
   "Nous accompagnons les entreprises et les administrations dans la gestion de leurs déchets, du diagnostic au certificat.": "للمؤسسات والإدارات: تسيير نفاياتكم من التشخيص إلى الشهادة.",
   "Votre solution pour les études réglementaires, le tri à la source, la collecte, le recyclage et la traçabilité des déchets": "حلول متكاملة في الدراسات البيئية وفي فرز النفايات من المصدر وجمعها وإعادة تدويرها ومتابعتها",
